@@ -1,15 +1,50 @@
+/* Colours are taken from the game's own UI: misty green, bamboo and parchment. */
 :root {
   color-scheme: light;
-  --ink: #172b38;
-  --muted: #4a5f67;
-  --paper: #f7f5ef;
-  --surface: #fffefa;
-  --rule: #d0d8d5;
-  --accent: #075949;
-  --wash: #e8f0eb;
+  --ink: #1f2a22;
+  --muted: #4f5d52;
+  --paper: #f4f1e8;
+  --surface: #fffdf7;
+  --parchment: #ecdcb8;
+  --rule: #d6d2c2;
+  --accent: #2f6b3a;
+  --accent-strong: #1f4d29;
+  --bark: #6b4a2b;
+  --amber: #b9771c;
+  --wash: #e3ebdc;
+  --mist-1: #dfe8d8;
+  --mist-2: #b9cbb1;
+  --shadow: 0 1px 2px rgb(31 42 34 / 0.06), 0 8px 24px rgb(31 42 34 / 0.08);
+  --radius: 14px;
   --measure: 68ch;
-  font-family: system-ui, sans-serif;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-synthesis: none;
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #e7ecdf;
+    --muted: #a9b5a6;
+    --paper: #141a15;
+    --surface: #1c241d;
+    --parchment: #3a3324;
+    --rule: #2f3a30;
+    --accent: #8fc79a;
+    --accent-strong: #b4dfb9;
+    --bark: #d9b98d;
+    --amber: #e2a650;
+    --wash: #233026;
+    --mist-1: #1c2a1f;
+    --mist-2: #263a2a;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
 }
 
 *, *::before, *::after {
@@ -20,8 +55,8 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
 h1, h2, h3, p, figure {
@@ -29,7 +64,9 @@ h1, h2, h3, p, figure {
 }
 
 h1, h2, h3 {
-  line-height: 1.13;
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
@@ -53,16 +90,23 @@ a:hover {
   outline-offset: 4px;
 }
 
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--wash);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
 .page-width {
-  width: min(100% - 2.5rem, 900px);
+  width: min(100% - 2.5rem, 1100px);
   margin-inline: auto;
-  padding-block: 1.875rem;
 }
 
 .skip-link {
   position: absolute;
   transform: translateY(-200%);
-  z-index: 1;
+  z-index: 20;
   inset-block-start: 0.75rem;
   inset-inline-start: 0.75rem;
   padding: 0.5rem 0.8rem;
@@ -73,166 +117,1042 @@ a:hover {
   transform: none;
 }
 
-.hero-actions {
+/* Navigation */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-block-end: 1px solid var(--rule);
+}
+
+.nav-inner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
   flex-wrap: wrap;
-  gap: 0.65rem 1rem;
-  margin-block-start: 0.85rem;
+  padding-block: 0.7rem;
 }
 
-.print-button {
-  min-height: 2.75rem;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--accent);
-  border-radius: 0.25rem;
-  background: var(--wash);
-  color: var(--accent);
-  font: inherit;
-  font-size: 0.9rem;
+.brand {
+  color: var(--ink);
+  font-family: var(--display);
   font-weight: 700;
-  cursor: pointer;
+  font-size: 1.15rem;
+  text-decoration: none;
 }
 
-.print-button:hover {
-  background: var(--accent);
-  color: white;
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.site-nav ul a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav ul a:hover {
+  color: var(--accent);
+}
+
+/* Hero */
+
+.hero {
+  background:
+    radial-gradient(ellipse at 80% 0%, var(--mist-2), transparent 60%),
+    linear-gradient(180deg, var(--mist-1), var(--paper));
+  border-block-end: 1px solid var(--rule);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding-block: 3.5rem 3rem;
+}
+
+.eyebrow {
+  color: var(--bark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  letter-spacing: -0.03em;
+  margin-block-start: 0.4rem;
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
 .lead {
-  margin-block-start: 0.7rem;
+  margin-block-start: 0.9rem;
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
 }
 
-.hero .figure-grid {
-  margin-block-start: 1.5rem;
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.hero figure:only-child {
-  max-inline-size: none;
+.tags li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--bark) 35%, transparent);
+  border-radius: 999px;
+  background: var(--parchment);
+  color: var(--bark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-block-start: 1.6rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.button:hover {
+  background: var(--wash);
+}
+
+.button-primary {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.button-primary:hover {
+  background: var(--accent-strong);
+  color: var(--surface);
+}
+
+.hero-figure {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.hero-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-figure figcaption {
+  padding: 0.75rem 1rem 0.85rem;
+}
+
+/* Content */
+
+main {
+  padding-block: 2.5rem 3.5rem;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+  margin-block: 0 1rem;
+}
+
+.portfolio-section + .intro-grid {
+  margin-block-start: 3.5rem;
+}
+
+.card {
+  padding: 1.5rem 1.6rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  margin-block-end: 0.7rem;
+  font-size: 1.5rem;
+}
+
+.card p + p {
+  margin-block-start: 0.8rem;
 }
 
 .portfolio-section {
-  margin-block: 2.125rem 0;
-  padding-block-start: 1.2rem;
-  border-block-start: 1px solid var(--rule);
+  margin-block-start: 3.5rem;
 }
 
-.portfolio-section h2 {
-  margin-block-end: 0.7rem;
-  font-size: clamp(1.35rem, 3vw, 1.75rem);
-  letter-spacing: -0.02em;
+.portfolio-section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 1rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  letter-spacing: -0.01em;
 }
 
-.portfolio-section p + p {
+/* Bamboo stalk before section headings */
+.portfolio-section > h2::before {
+  content: "";
+  flex: none;
+  inline-size: 6px;
+  block-size: 1.1em;
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--paper), var(--paper)) 0 45% / 100% 2px no-repeat,
+    linear-gradient(var(--accent), #7ea85c);
+}
+
+.portfolio-section > p + p {
   margin-block-start: 0.85rem;
 }
 
-code {
-  overflow-wrap: anywhere;
+.portfolio-section h3 {
+  margin-block-end: 0.6rem;
+  font-size: 1.3rem;
 }
 
+/* Table */
+
 .table-wrap {
-  margin-block: 1.35rem 0.15rem;
+  margin-block: 1.35rem 0;
   overflow-x: auto;
   border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 table {
   width: 100%;
   min-width: 29rem;
   border-collapse: collapse;
-  background: var(--surface);
-  text-align: start;
   font-size: 0.95rem;
 }
 
 th, td {
-  padding: 0.7rem 0.85rem;
+  padding: 0.8rem 1rem;
   border-block-end: 1px solid var(--rule);
-  vertical-align: top;
-}
-
-th {
   text-align: start;
+  vertical-align: top;
 }
 
 thead th {
   background: var(--wash);
-  color: var(--accent);
+  color: var(--accent-strong);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+tbody td:first-child {
+  white-space: nowrap;
+  font-weight: 650;
 }
 
 tbody tr:last-child > * {
   border-block-end: 0;
 }
 
+/* Research question and success criteria */
+
+.research-question {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--wash);
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.criteria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+}
+
+.criteria .card {
+  padding: 1.1rem 1.2rem;
+}
+
+.criteria dt {
+  margin-block-end: 0.35rem;
+  color: var(--accent-strong);
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.criteria dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.criteria .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.criteria .criteria-result {
+  margin-block-start: auto;
+  padding-block-start: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.criteria-result::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  margin-inline-end: 0.45rem;
+  border-radius: 50%;
+  vertical-align: 0.05em;
+}
+
+.criteria-result.is-met {
+  color: var(--accent-strong);
+}
+
+.criteria-result.is-met::before {
+  background: var(--accent);
+}
+
+.criteria-result.is-pending {
+  color: var(--muted);
+}
+
+.criteria-result.is-pending::before {
+  border: 1.5px dashed var(--muted);
+}
+
+.portfolio-section .results-title {
+  margin-block: 2rem 0.6rem;
+}
+
+.portfolio-section .results-title + p ~ p {
+  margin-block-start: 0.85rem;
+}
+
+.milestone p + p {
+  margin-block-start: 0.85rem;
+}
+
+/* Figma images: column widths follow the image ratios so both cards are the same height. */
+
+.figure-grid.figma-row-1 {
+  grid-template-columns: 1.03fr 1.79fr;
+}
+
+.figure-grid.figma-row-2 {
+  grid-template-columns: 1.79fr 1.69fr;
+}
+
+.figma-row img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 40rem) {
+  .figure-grid.figma-row-1,
+  .figure-grid.figma-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Story structure diagram */
+
+main figure.story-figure {
+  margin-block-end: 1rem;
+}
+
+.story-scroll {
+  overflow-x: auto;
+  padding: 1rem 0.75rem 0.25rem;
+}
+
+.story-map {
+  display: block;
+  width: 100%;
+  min-width: 46rem;
+  height: auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.story-edges path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.story-arrowhead {
+  fill: var(--muted);
+}
+
+.story-nodes circle {
+  fill: var(--accent);
+}
+
+.story-endings circle {
+  fill: var(--parchment);
+  stroke: var(--bark);
+  stroke-width: 2.5;
+}
+
+.story-edge-labels text {
+  fill: var(--muted);
+  font-size: 11.5px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.story-edge-labels text[text-anchor="end"] {
+  text-anchor: end;
+}
+
+.story-edge-labels text[text-anchor="start"] {
+  text-anchor: start;
+}
+
+.story-node-labels text {
+  fill: var(--ink);
+  font-size: 12.5px;
+  text-anchor: middle;
+}
+
+.story-ending-labels text {
+  fill: var(--ink);
+  font-size: 13px;
+}
+
+.story-strong {
+  font-weight: 700;
+}
+
+.story-footnote {
+  fill: var(--muted);
+  font-size: 11.5px;
+}
+
+/* Dilemmas list */
+
+.dilemmas {
+  max-inline-size: var(--measure);
+  margin: 0;
+  padding-inline-start: 1.4rem;
+}
+
+.dilemmas li + li {
+  margin-block-start: 0.5rem;
+}
+
+.dilemmas li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.dilemmas + p {
+  margin-block-start: 0.85rem;
+}
+
+/* Decisions and feedback timeline */
+
+#beslutninger {
+  margin-block-start: 2.75rem;
+}
+
+.decisions {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.decisions li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.decision-date {
+  color: var(--bark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.decisions h4 {
+  margin: 0 0 0.15rem;
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+
+.decisions p {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 36rem) {
+  .decisions li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+/* Test rounds */
+
+.test-rounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem;
+}
+
+.test-rounds .card {
+  padding: 1.2rem 1.3rem;
+}
+
+.test-rounds h3 {
+  margin: 0 !important;
+  font-size: 1.2rem;
+}
+
+.test-meta {
+  margin-block: 0.2rem 0.6rem;
+  color: var(--bark);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.test-rounds p:last-child {
+  font-size: 0.95rem;
+}
+
+/* Sub-sections of the process section */
+
+#arbejdsform,
+#uger,
+.portfolio-section .iterations-title {
+  margin-block-start: 2.75rem;
+}
+
+/* Week-by-week log */
+
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0.9rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weeks li {
+  padding: 0.9rem 1.1rem 1rem;
+  border: 1px solid var(--rule);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.weeks h4 {
+  margin: 0 0 0.3rem;
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+
+.weeks h4 span {
+  margin-inline-start: 0.4rem;
+  color: var(--muted);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.weeks p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* Gantt chart. Bars are placed with --s (start day) and --d (length in days)
+   on a track of --total days that starts Monday 21 September (week 39). */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gantt-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.gantt-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gantt-swatch {
+  display: inline-block;
+  inline-size: 1.75rem;
+  block-size: 0.75rem;
+  border-radius: 999px;
+}
+
+.gantt-wrap {
+  margin-block-start: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.gantt {
+  --label: 16.5rem;
+  position: relative;
+  min-width: 48rem;
+  padding-block: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.gantt-head,
+.gantt-row {
+  display: grid;
+  grid-template-columns: var(--label) 1fr;
+  align-items: center;
+}
+
+.gantt-label {
+  padding: 0.25rem 0.9rem;
+  line-height: 1.3;
+}
+
+.gantt-check {
+  margin-inline-start: 0.2rem;
+  color: var(--muted);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gantt-track {
+  position: relative;
+  block-size: 1.7rem;
+  margin-inline-end: 0.9rem;
+  /* A vertical line at the start of every week (10 weeks). */
+  background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 10%);
+}
+
+.gantt-head .gantt-track {
+  block-size: 2.5rem;
+}
+
+.gantt-head .gantt-label {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.gantt-week {
+  position: absolute;
+  inset-block-start: 0.2rem;
+  inset-inline-start: calc(var(--s) / var(--total) * 100%);
+  padding-inline-start: 0.35rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.gantt-week small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.gantt-group {
+  margin-block-start: 0.5rem;
+  padding: 0.6rem 0.9rem 0.2rem;
+  border-block-start: 1px solid var(--rule);
+  color: var(--accent-strong);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gantt-bar {
+  position: absolute;
+  inset-block: 0.4rem;
+  inset-inline-start: calc(var(--s) / var(--total) * 100%);
+  inline-size: max(calc(var(--d) / var(--total) * 100%), 0.6rem);
+  border-radius: 999px;
+}
+
+.is-done {
+  background: var(--accent);
+}
+
+.is-progress {
+  background: var(--amber);
+}
+
+.is-planned {
+  border: 2px dashed var(--muted);
+  background: transparent;
+}
+
+.is-split {
+  background: repeating-linear-gradient(135deg, var(--accent) 0 4px, transparent 4px 8px);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.gantt-milestone,
+.gantt-legend-milestones li::before {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  border: 1.5px solid var(--bark);
+  border-radius: 50%;
+  background: var(--parchment);
+  color: var(--bark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.gantt-milestone {
+  position: absolute;
+  inset-block-start: 0.18rem;
+  inset-inline-start: calc(var(--s) / var(--total) * 100%);
+  transform: translateX(-50%);
+}
+
+.gantt-milestones .gantt-label {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.gantt-cutoff {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--label) + (100% - var(--label) - 0.9rem) * var(--s) / var(--total));
+  border-inline-start: 2px dashed var(--bark);
+  pointer-events: none;
+}
+
+.gantt-cutoff span {
+  position: absolute;
+  inset-block-end: 0.3rem;
+  inset-inline-start: 0.35rem;
+  color: var(--bark);
+  font-size: 0.72rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.gantt-legend-milestones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ms;
+  font-size: 0.875rem;
+}
+
+.gantt-legend-milestones li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  counter-increment: ms;
+}
+
+.gantt-legend-milestones li::before {
+  content: counter(ms);
+}
+
+.gantt-legend-milestones time {
+  font-weight: 650;
+}
+
+.gantt-note {
+  margin-block-start: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Milestones as a timeline */
+
 .milestones {
-  margin-block-start: 1.35rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: milestone;
 }
 
 .milestone {
-  padding-block: 1.4rem;
-  border-block-start: 1px solid var(--rule);
+  position: relative;
+  padding: 0 0 2.25rem 3.25rem;
+  counter-increment: milestone;
+}
+
+.milestone::before {
+  content: counter(milestone);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: -0.2rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--surface);
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+.milestone::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(1.1rem - 1px);
+  inset-block: 2.3rem 0.3rem;
+  inline-size: 2px;
+  background: var(--rule);
 }
 
 .milestone:last-child {
   padding-block-end: 0;
 }
 
-.portfolio-section h3 {
-  margin-block-end: 0.6rem;
-  color: var(--accent);
-  font-size: 1.15rem;
+.milestone:last-child::after {
+  display: none;
 }
 
+/* Images and video */
+
+/* Images always sit two per row (one on narrow screens), so a set of four forms a 2×2 grid
+   instead of leaving a lone card on the last row. */
 .figure-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
-  align-items: start;
-  margin-block-start: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block-start: 1.25rem;
 }
 
-figure {
-  padding: 0.65rem;
+@media (max-width: 40rem) {
+  .figure-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards in the same row stretch to the same height, whatever the caption length. */
+main figure {
+  overflow: hidden;
   border: 1px solid var(--rule);
+  border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
-figure:only-child {
-  max-inline-size: 42rem;
-}
-
-figure img {
+/* Every image and video is shown in the same 16:9 frame. The full, uncropped
+   image opens in the lightbox on click. */
+main figure img {
   display: block;
-  inline-size: auto;
-  block-size: auto;
-  max-inline-size: 100%;
-  max-block-size: 32rem;
-  margin-inline: auto;
-  border-radius: 0.75rem;
-  object-fit: contain;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 figcaption {
-  padding: 0.6rem 0.2rem 0.1rem;
+  padding: 0.75rem 1rem 0.9rem;
   color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.45;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.zoomable {
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  figure:hover .zoomable {
+    transform: scale(1.015);
+  }
+}
+
+.portfolio-section .video-group-title {
+  margin-block: 2rem 0;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+  margin-block-start: 1rem;
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Lightbox */
+
+.lightbox {
+  max-inline-size: min(96vw, 1400px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.lightbox::backdrop {
+  background: rgb(10 15 11 / 0.8);
+}
+
+.lightbox img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 82vh;
+  margin-inline: auto;
+}
+
+.lightbox-caption {
+  padding: 0.75rem 1rem 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Steps */
+
+.steps {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.steps li + li {
+  margin-block-start: 0.45rem;
+}
+
+.steps li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Footer */
+
+.site-footer {
+  padding-block: 1.75rem;
+  border-block-start: 1px solid var(--rule);
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Mobile */
+
+@media (max-width: 52rem) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-block: 2.25rem 2rem;
+  }
 }
 
 @media (max-width: 36rem) {
   .page-width {
     width: calc(100% - 2rem);
   }
+
+  .site-nav ul {
+    font-size: 0.875rem;
+    gap: 0.2rem 0.85rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .milestone {
+    padding-inline-start: 2.75rem;
+  }
 }
+
+/* Print */
 
 @page {
   size: A4;
@@ -247,7 +1167,12 @@ figcaption {
     --surface: #fff;
     --rule: #a5a5a5;
     --accent: #111;
+    --accent-strong: #111;
+    --bark: #333;
     --wash: #fff;
+    --parchment: #fff;
+    --shadow: none;
+    color-scheme: light;
   }
 
   body {
@@ -257,11 +1182,20 @@ figcaption {
 
   .page-width {
     width: 100%;
-    padding-block: 0;
   }
 
-  .skip-link, .print-button {
-    display: none;
+  .skip-link, .site-nav, .hero-actions, .site-footer, .lightbox, #video {
+    display: none !important;
+  }
+
+  .hero {
+    background: none;
+    border: 0;
+  }
+
+  .hero-inner {
+    display: block;
+    padding-block: 0;
   }
 
   .hero h1 {
@@ -269,18 +1203,42 @@ figcaption {
   }
 
   .lead {
-    margin-block-start: 2.5mm;
     font-size: 12pt;
   }
 
-  .portfolio-section {
-    margin-block-start: 5mm;
-    padding-block-start: 4mm;
+  .hero-figure {
+    max-inline-size: 160mm;
+    margin-block-start: 4mm;
+    border: 1px solid var(--rule);
   }
 
-  .portfolio-section h2 {
-    margin-block-end: 2.5mm;
+  main {
+    padding-block: 4mm 0;
+  }
+
+  .card {
+    padding: 0;
+    border: 0;
+  }
+
+  .intro-grid {
+    display: block;
+  }
+
+  .intro-grid > * + * {
+    margin-block-start: 5mm;
+  }
+
+  .portfolio-section, .portfolio-section + .intro-grid {
+    margin-block-start: 6mm;
+  }
+
+  .portfolio-section > h2 {
     font-size: 18pt;
+  }
+
+  .portfolio-section > h2::before {
+    display: none;
   }
 
   h1, h2, h3 {
@@ -293,8 +1251,154 @@ figcaption {
   }
 
   .table-wrap {
-    margin-block-start: 3mm;
     overflow: visible;
+  }
+
+  .gantt-wrap {
+    overflow: visible;
+    break-inside: avoid-page;
+  }
+
+  .story-scroll {
+    overflow: visible;
+    padding: 2mm 0 0;
+  }
+
+  .story-map {
+    min-width: 0;
+  }
+
+  main figure.story-figure {
+    display: block;
+    inline-size: 100%;
+    margin: 3mm 0;
+  }
+
+  .story-figure,
+  .decisions li,
+  .test-rounds .card,
+  .criteria .card,
+  .dilemmas li {
+    break-inside: avoid;
+  }
+
+  .decisions li {
+    grid-template-columns: 22mm 1fr;
+    gap: 3mm;
+    padding-block: 2mm;
+  }
+
+  .decisions p,
+  .test-rounds p,
+  .criteria dd {
+    font-size: 9pt;
+  }
+
+  .test-rounds,
+  .criteria {
+    gap: 3mm;
+  }
+
+  .test-rounds {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .criteria {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .test-rounds .card,
+  .criteria .card {
+    padding: 3mm;
+    border: 1px solid var(--rule);
+  }
+
+  /* Keep the timeline heading and intro on the same page as the first entries. */
+  #beslutninger {
+    break-before: page;
+  }
+
+  /* Start the process section on a new page so the plan and chart stay together. */
+  #udvikling {
+    break-before: page;
+    margin-block-start: 0;
+  }
+
+  .weeks {
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+  }
+
+  .weeks li {
+    padding: 2mm 3mm;
+    border-inline-start-width: 2px;
+    break-inside: avoid;
+  }
+
+  .weeks h4 {
+    font-size: 10pt;
+  }
+
+  .weeks p {
+    font-size: 8.5pt;
+  }
+
+  #planlaegning,
+  #arbejdsform,
+  #uger,
+  .portfolio-section .iterations-title {
+    margin-block-start: 6mm;
+  }
+
+  .gantt {
+    --label: 60mm;
+    min-width: 0;
+    padding-block: 1mm;
+    font-size: 7pt;
+  }
+
+  .gantt-label {
+    padding: 0.3mm 2.5mm;
+    white-space: nowrap;
+  }
+
+  .gantt-track {
+    block-size: 3.6mm;
+  }
+
+  .gantt-head .gantt-track {
+    block-size: 6.5mm;
+  }
+
+  .gantt-bar {
+    inset-block: 0.8mm;
+  }
+
+  .gantt-milestone {
+    inline-size: 3.6mm;
+    block-size: 3.6mm;
+    inset-block-start: 0;
+    font-size: 6pt;
+  }
+
+  .gantt-group {
+    margin-block-start: 1mm;
+    padding: 1.5mm 2.5mm 0.5mm;
+    font-size: 6pt;
+  }
+
+  .gantt-key,
+  .gantt-legend-milestones,
+  .gantt-note {
+    margin-block-start: 2mm;
+    font-size: 8pt;
+  }
+
+  .gantt-wrap *,
+  .gantt-key *,
+  .gantt-legend-milestones * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   table {
@@ -311,61 +1415,34 @@ figcaption {
     break-inside: avoid-page;
   }
 
-  th, td {
-    padding: 2mm;
-    overflow-wrap: anywhere;
-  }
-
-  .milestones {
-    margin-block-start: 3mm;
-  }
-
   .milestone {
-    padding-block: 4mm;
+    padding-block-end: 5mm;
   }
 
-  .portfolio-section h3 {
-    font-size: 12pt;
+  .milestone::before {
+    border: 1px solid #111;
+    background: #fff;
+    color: #111;
   }
 
   .figure-grid {
     display: block;
-    margin-block-start: 3mm;
   }
 
-  .hero .figure-grid {
-    margin-block-start: 4mm;
-  }
-
-  figure, figure:only-child {
-    max-inline-size: 150mm;
-    margin-block: 0 3mm;
-    padding: 2mm;
+  main figure {
+    display: inline-block;
+    inline-size: 48%;
+    margin: 0 1% 3mm 0;
+    vertical-align: top;
     break-inside: avoid-page;
   }
 
-  .hero figure:only-child {
-    max-inline-size: 160mm;
-  }
-
-  .figure-grid > figure:not(:only-child) {
-    display: inline-block;
-    inline-size: 48%;
-    margin-inline-end: 1%;
-    vertical-align: top;
-  }
-
-  figure img {
-    max-block-size: 100mm;
-  }
-
   figcaption {
-    padding: 2mm 0 0;
+    padding: 2mm;
     font-size: 9pt;
   }
 
-  main a[href^="https://"]::after,
-  main a[href^="http://"]::after {
+  main a[href^="https://"]::after {
     content: " (" attr(href) ")";
     font-size: 0.9em;
   }

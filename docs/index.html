@@ -1,134 +1,737 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio for panda-projektet på 7. semester med planlægning og dokumentation af spillets udvikling.">
-  <title>Panda-projektet | Semesterportfolio</title>
+  <meta name="description" content="Portfolio for the Panda Project, a 7th-semester project documenting the planning and development of the game.">
+  <title>The Panda Project | Semester Portfolio</title>
+  <meta property="og:title" content="The Panda Project">
+  <meta property="og:description" content="An interactive Unity game in which the player looks after a panda and makes decisions about dilemmas in its habitat.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madeleinemadsen.github.io/Semester-Projekt-Portfolio-2026/">
+  <meta property="og:image" content="https://madeleinemadsen.github.io/Semester-Projekt-Portfolio-2026/billeder/deling.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A panda in the mountain area of the game, with health, bamboo and temperature shown around the play area">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <a class="skip-link" href="#indhold">Spring til indhold</a>
+  <a class="skip-link" href="#indhold">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="page-width nav-inner">
+      <a class="brand" href="#top">The Panda Project</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#overblik">Overview</a></li>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#udvikling">Development</a></li>
+          <li><a href="#produkt">Prototype</a></li>
+          <li><a href="#evaluering">Evaluation</a></li>
+          <li><a href="#reproduktion">Run the project</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="page-width hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Semester project · Unity game</p>
+        <h1>The Panda Project</h1>
+        <p class="lead">We developed an interactive Unity game in which the player looks after a panda and makes decisions about dilemmas in its habitat.</p>
+        <ul class="tags" aria-label="Tools">
+          <li>Unity</li>
+          <li>Figma</li>
+          <li>Trello</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/kfa802/7th-Semeter-Project">Unity project code on GitHub</a>
+          <button class="button print-button" type="button" onclick="window.print()">Print or save as PDF</button>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="./billeder/spilvisning-bjerg.jpg" width="1614" height="908" alt="A panda in a mountain area, with health, bamboo and temperature shown around the play area">
+        <figcaption>The mountain area in the Unity version from 16 November 2026. The player can follow the panda’s condition and adjust the temperature during the game.</figcaption>
+      </figure>
+    </div>
+  </div>
 
   <main class="page-width" id="indhold">
-    <header class="hero">
-      <h1>Panda-projektet</h1>
-      <p class="lead">Vi udviklede et interaktivt Unity-spil, hvor spilleren passer en panda og tager stilling til dilemmaer i dens levested.</p>
-      <div class="hero-actions">
-        <a href="https://github.com/kfa802/7th-Semeter-Project">Unity-projektets kode på GitHub</a>
-        <button class="print-button" type="button" onclick="window.print()">Udskriv eller gem som PDF</button>
-      </div>
-      <div class="figure-grid">
-        <figure>
-          <img src="./billeder/spilvisning-bjerg.webp" width="1660" height="950" alt="Panda i et bjergområde med helbred, bambus og temperatur vist omkring spilfeltet">
-          <figcaption>Bjergområdet i Unity-versionen fra 16. november 2026. Spilleren kan følge pandaens tilstand og regulere temperaturen under spillet.</figcaption>
+    <div class="intro-grid">
+      <section class="card" id="overblik" aria-labelledby="overblik-overskrift">
+        <h2 id="overblik-overskrift">Overview</h2>
+        <p>Zoos give visitors a rare chance to learn about endangered species, but that chance is often left to an information panel. The biggest threats to the giant panda, such as habitat loss and fragmentation, cannot be seen from the enclosure.</p>
+        <p>Developed in collaboration with Copenhagen Zoo, the project explores whether an adaptive, dilemma-based game can let visitors experience the consequences of these threats instead of only reading about them.</p>
+        <blockquote class="research-question">
+          <p>How can visitors’ gameplay behaviour be clustered into profiles to adapt a dilemma-based zoo installation, and how does this adaptation affect their sense of narrative intelligibility and closure?</p>
+        </blockquote>
+      </section>
+
+      <section class="card" id="bidrag" aria-labelledby="bidrag-overskrift">
+        <h2 id="bidrag-overskrift">What we built</h2>
+        <p>A playable prototype in Unity, designed in Figma. Visitors look after a giant panda by adjusting the temperature and keeping an eye on its health and food, and make choices in dilemmas about where it should go next.</p>
+        <p>The story is a directed network: branches split and merge again, and every path leads to one of three written endings, so each route still feels finished. The game adapts in two ways. The first dilemma has three variants depending on the temperature the player has set, and narrated warnings respond to what the player does, for example when the heat makes the panda weak.</p>
+        <p>Copenhagen Zoo asked that the installation match the zoo’s visual identity and not feel cartoonish. It can be played together as a group, and ends with a short quiz about the story.</p>
+      </section>
+    </div>
+
+    <section class="portfolio-section" id="video" aria-labelledby="video-overskrift">
+      <h2 id="video-overskrift">From the zoo</h2>
+      <p>Short clips from the group’s visits to the zoo. The videos play without sound when they scroll into view. Use the controls on each video to control playback.</p>
+
+      <h3 class="video-group-title">Final test at the panda enclosure, <time datetime="2026-11-26">26 November</time></h3>
+      <div class="video-grid">
+        <figure class="video-card">
+          <video src="./videoer/startskaerm.mp4" poster="./videoer/startskaerm.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video>
+          <figcaption>The game’s start screen on the iPad, with a language choice and a play button.</figcaption>
+        </figure>
+        <figure class="video-card">
+          <img src="./billeder/spiller-trykker.jpg" width="1280" height="720" loading="lazy" alt="A gloved hand taps the play button on the game’s start screen on an iPad, with a plush panda on the table beside it">
+          <figcaption>A player holds the iPad and taps the start screen.</figcaption>
+        </figure>
+        <figure class="video-card">
+          <video src="./videoer/opstilling.mp4" poster="./videoer/opstilling.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video>
+          <figcaption>The table with the iPad on the path by the panda enclosure.</figcaption>
         </figure>
       </div>
-    </header>
 
-    <section class="portfolio-section" id="overblik" aria-labelledby="overblik-overskrift">
-      <h2 id="overblik-overskrift">Overblik</h2>
-      <p>Projektet undersøger, hvordan zoogæster spiller, hvad de forstår om pandaens levested bagefter, og om de oplever spillet som en afsluttet fortælling.</p>
-    </section>
-
-    <section class="portfolio-section" id="bidrag" aria-labelledby="bidrag-overskrift">
-      <h2 id="bidrag-overskrift">Det byggede vi</h2>
-      <p>Gruppen skitserede brugerfladen og spillets systemer i Figma og byggede en spilbar prototype i Unity. Prototypen kombinerer pasning af pandaen med valg, som påvirker, hvilke hændelser og slutninger spilleren møder.</p>
-      <p>Gruppen byggede blandt andet en temperaturkontrol, indikatorer for pandaens behov og dialogbokse med valg i fortællingen.</p>
+      <h3 class="video-group-title">Existing installations at the zoo</h3>
+      <p>The group reviewed the installations visitors already meet at Copenhagen Zoo using the ICAP framework, which separates passive, active, constructive and interactive engagement. None of them adapted to the visitor or went beyond the active level.</p>
+      <div class="video-grid">
+        <figure class="video-card">
+          <video src="./videoer/touchskaerm-research.mp4" poster="./videoer/touchskaerm-research.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video>
+          <figcaption><time datetime="2026-10-05">5 October</time>: The polar bear touchscreen game lets visitors follow a polar bear through the Arctic. It is active, but the story is the same for everyone.</figcaption>
+        </figure>
+        <figure class="video-card">
+          <video src="./videoer/skilt-sort-og-hvid.mp4" poster="./videoer/skilt-sort-og-hvid.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video>
+          <figcaption><time datetime="2026-11-26">26 November</time>: The “Why black and white” sign at the panda enclosure has flaps to lift. Visitors do something, but are not asked to guess or explain first.</figcaption>
+        </figure>
+        <figure class="video-card">
+          <video src="./videoer/skilt-moenstre.mp4" poster="./videoer/skilt-moenstre.jpg" width="1280" height="720" controls muted loop playsinline preload="none"></video>
+          <figcaption><time datetime="2026-11-26">26 November</time>: On the “Pattern recognition” sign, visitors find the panda that matches a pattern.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="portfolio-section" id="udvikling" aria-labelledby="proces-overskrift">
-      <h2 id="proces-overskrift">Metode og udviklingsforløb</h2>
+      <h2 id="proces-overskrift">Method and development process</h2>
 
       <section id="planlaegning" aria-labelledby="plan-overskrift">
-        <h3 id="plan-overskrift">Planlægning og milepæle</h3>
-        <p>Gruppen brugte Trello til blandt andet at planlægge design, implementering og evaluering. Datoerne i oversigten følger den tilgængelige projektdokumentation.</p>
-        <div class="table-wrap" role="region" aria-label="Oversigt over udviklingsfaser" tabindex="0">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Dato</th>
-                <th scope="col">Fokus</th>
-                <th scope="col">Dokumentation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><time datetime="2026-10-13">13. oktober</time></td><td>Tidlig spilvisning i Unity</td><td>Prototypeskærme samlet i <cite>Development Pictures</cite></td></tr>
-              <tr><td><time datetime="2026-11-05">5. november</time></td><td>Design og testforberedelse</td><td>Gennemgang af Figma-prototype og Trello-opgaver om blandt andet brugerflade, telemetri og evaluering</td></tr>
-              <tr><td><time datetime="2026-11-16">16. november</time></td><td>Spillets forløb og feedback</td><td>Screenshots af intro, temperatur, områdeskift og et dilemma</td></tr>
-            </tbody>
-          </table>
+        <h3 id="plan-overskrift">Project plan</h3>
+        <p>The group planned the work on a Trello board with the lists To&nbsp;Do, Doing, Implementation and Done, and labels for research, design, Unity, Blender, real-life tasks and the paper in Overleaf. The chart below is built from the board’s activity log. Each bar runs from the day a card was created to the day it was marked done, or to its last recorded activity if it was never completed. The figure after a task name shows how many of its checklist items were ticked off.</p>
+        <ul class="gantt-key" aria-label="Status">
+          <li><span class="gantt-swatch is-done"></span>Done</li>
+          <li><span class="gantt-swatch is-progress"></span>Started, not marked done</li>
+          <li><span class="gantt-swatch is-planned"></span>Planned, not started</li>
+          <li><span class="gantt-swatch is-split"></span>Split into separate cards</li>
+        </ul>
+        <div class="gantt-wrap" role="region" aria-label="Gantt chart of the project" tabindex="0">
+          <div class="gantt" style="--total: 70">
+            <div class="gantt-head" aria-hidden="true">
+              <span class="gantt-label">Week</span>
+              <div class="gantt-track">
+                <span class="gantt-week" style="--s: 0">39<small>21 Sep</small></span>
+                <span class="gantt-week" style="--s: 7">40<small>28 Sep</small></span>
+                <span class="gantt-week" style="--s: 14">41<small>5 Oct</small></span>
+                <span class="gantt-week" style="--s: 21">42<small>12 Oct</small></span>
+                <span class="gantt-week" style="--s: 28">43<small>19 Oct</small></span>
+                <span class="gantt-week" style="--s: 35">44<small>26 Oct</small></span>
+                <span class="gantt-week" style="--s: 42">45<small>2 Nov</small></span>
+                <span class="gantt-week" style="--s: 49">46<small>9 Nov</small></span>
+                <span class="gantt-week" style="--s: 56">47<small>16 Nov</small></span>
+                <span class="gantt-week" style="--s: 63">48<small>23 Nov</small></span>
+              </div>
+            </div>
+            <div class="gantt-row gantt-milestones">
+              <span class="gantt-label">Milestones</span>
+              <div class="gantt-track">
+                <span class="gantt-milestone" style="--s: 14" title="5 Oct: Zoo visit">1<span class="visually-hidden">: 5 Oct, Zoo visit</span></span>
+                <span class="gantt-milestone" style="--s: 22" title="13 Oct: Early Unity build">2<span class="visually-hidden">: 13 Oct, Early Unity build</span></span>
+                <span class="gantt-milestone" style="--s: 45" title="5 Nov: Figma review and test prep">3<span class="visually-hidden">: 5 Nov, Figma review and test prep</span></span>
+                <span class="gantt-milestone" style="--s: 56" title="16 Nov: Playthrough">4<span class="visually-hidden">: 16 Nov, Playthrough</span></span>
+                <span class="gantt-milestone" style="--s: 66" title="26 Nov: Final test at the zoo">5<span class="visually-hidden">: 26 Nov, Final test at the zoo</span></span>
+              </div>
+            </div>
+            <div class="gantt-group">Research and paper</div>
+            <div class="gantt-row">
+              <span class="gantt-label">Introduction and background research <span class="gantt-check" aria-hidden="true">9/16</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-progress" style="--s: 1; --d: 50" title="22 Sep – 10 Nov. In progress, 9/16 checklist items done."><span class="visually-hidden">22 Sep – 10 Nov. In progress, 9/16 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Method chapter</span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-progress" style="--s: 7; --d: 46" title="28 Sep – 12 Nov. In progress."><span class="visually-hidden">28 Sep – 12 Nov. In progress.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Research question and scope <span class="gantt-check" aria-hidden="true">1/5</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-progress" style="--s: 24; --d: 6" title="15 Oct – 20 Oct. In progress, 1/5 checklist items done."><span class="visually-hidden">15 Oct – 20 Oct. In progress, 1/5 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Literature and paper writing <span class="gantt-check" aria-hidden="true">0/15</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-planned" style="--s: 24; --d: 1" title="15 Oct. Planned, not started, 0/15 checklist items done."><span class="visually-hidden">15 Oct. Planned, not started, 0/15 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Previous research (papers)</span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-done" style="--s: 52; --d: 1" title="12 Nov. Done."><span class="visually-hidden">12 Nov. Done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-group">Design</div>
+            <div class="gantt-row">
+              <span class="gantt-label">Concept and dilemmas in Figma <span class="gantt-check" aria-hidden="true">3/3</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-done" style="--s: 7; --d: 29" title="28 Sep – 26 Oct. Done, 3/3 checklist items done."><span class="visually-hidden">28 Sep – 26 Oct. Done, 3/3 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-group">Implementation in Unity</div>
+            <div class="gantt-row">
+              <span class="gantt-label">Core game systems <span class="gantt-check" aria-hidden="true">16/30</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-split" style="--s: 7; --d: 17" title="28 Sep – 14 Oct. Split into separate cards, 16/30 checklist items done."><span class="visually-hidden">28 Sep – 14 Oct. Split into separate cards, 16/30 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Environment <span class="gantt-check" aria-hidden="true">6/6</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-done" style="--s: 23; --d: 21" title="14 Oct – 3 Nov. Done, 6/6 checklist items done."><span class="visually-hidden">14 Oct – 3 Nov. Done, 6/6 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Animations <span class="gantt-check" aria-hidden="true">3/3</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-done" style="--s: 23; --d: 13" title="14 Oct – 26 Oct. Done, 3/3 checklist items done."><span class="visually-hidden">14 Oct – 26 Oct. Done, 3/3 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Sound and narration <span class="gantt-check" aria-hidden="true">4/4</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-done" style="--s: 23; --d: 28" title="14 Oct – 10 Nov. Done, 4/4 checklist items done."><span class="visually-hidden">14 Oct – 10 Nov. Done, 4/4 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">User interface and quiz <span class="gantt-check" aria-hidden="true">3/4</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-progress" style="--s: 23; --d: 21" title="14 Oct – 3 Nov. In progress, 3/4 checklist items done."><span class="visually-hidden">14 Oct – 3 Nov. In progress, 3/4 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Other fixes <span class="gantt-check" aria-hidden="true">3/6</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-progress" style="--s: 23; --d: 9" title="14 Oct – 22 Oct. In progress, 3/6 checklist items done."><span class="visually-hidden">14 Oct – 22 Oct. In progress, 3/6 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Balancing adjustments <span class="gantt-check" aria-hidden="true">1/2</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-progress" style="--s: 25; --d: 19" title="16 Oct – 3 Nov. In progress, 1/2 checklist items done."><span class="visually-hidden">16 Oct – 3 Nov. In progress, 1/2 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Adaptivity <span class="gantt-check" aria-hidden="true">0/7</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-planned" style="--s: 24; --d: 1" title="15 Oct. Planned, not started, 0/7 checklist items done."><span class="visually-hidden">15 Oct. Planned, not started, 0/7 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Fixes after usability test <span class="gantt-check" aria-hidden="true">10/24</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-progress" style="--s: 44; --d: 10" title="4 Nov – 13 Nov. In progress, 10/24 checklist items done."><span class="visually-hidden">4 Nov – 13 Nov. In progress, 10/24 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-group">Test and evaluation</div>
+            <div class="gantt-row">
+              <span class="gantt-label">Evaluation plan <span class="gantt-check" aria-hidden="true">6/21</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-progress" style="--s: 24; --d: 6" title="15 Oct – 20 Oct. In progress, 6/21 checklist items done."><span class="visually-hidden">15 Oct – 20 Oct. In progress, 6/21 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Edit endings</span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-done" style="--s: 25; --d: 1" title="16 Oct. Done."><span class="visually-hidden">16 Oct. Done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Prepare usability test</span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-done" style="--s: 25; --d: 4" title="16 Oct – 19 Oct. Done."><span class="visually-hidden">16 Oct – 19 Oct. Done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Prepare final test <span class="gantt-check" aria-hidden="true">4/4</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-done" style="--s: 25; --d: 4" title="16 Oct – 19 Oct. Done, 4/4 checklist items done."><span class="visually-hidden">16 Oct – 19 Oct. Done, 4/4 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Prepare pilot test</span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-done" style="--s: 25; --d: 29" title="16 Oct – 13 Nov. Done."><span class="visually-hidden">16 Oct – 13 Nov. Done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-group">Data and machine learning</div>
+            <div class="gantt-row">
+              <span class="gantt-label">Telemetry data collection <span class="gantt-check" aria-hidden="true">5/6</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-progress" style="--s: 25; --d: 26" title="16 Oct – 10 Nov. In progress, 5/6 checklist items done."><span class="visually-hidden">16 Oct – 10 Nov. In progress, 5/6 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Data collection and analysis plan <span class="gantt-check" aria-hidden="true">2/14</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-progress" style="--s: 24; --d: 6" title="15 Oct – 20 Oct. In progress, 2/14 checklist items done."><span class="visually-hidden">15 Oct – 20 Oct. In progress, 2/14 checklist items done.</span></span>
+              </div>
+            </div>
+            <div class="gantt-row">
+              <span class="gantt-label">Machine learning in Edge Impulse <span class="gantt-check" aria-hidden="true">0/15</span></span>
+              <div class="gantt-track">
+                <span class="gantt-bar is-planned" style="--s: 38; --d: 1" title="29 Oct. Planned, not started, 0/15 checklist items done."><span class="visually-hidden">29 Oct. Planned, not started, 0/15 checklist items done.</span></span>
+              </div>
+            </div>
+            <span class="gantt-cutoff" style="--s: 54" aria-hidden="true"><span>Last Trello update</span></span>
+          </div>
         </div>
+        <ol class="gantt-legend-milestones">
+          <li><time datetime="2026-10-05">5 Oct</time> Zoo visit</li>
+          <li><time datetime="2026-10-13">13 Oct</time> Early Unity build</li>
+          <li><time datetime="2026-11-05">5 Nov</time> Figma review and test prep</li>
+          <li><time datetime="2026-11-16">16 Nov</time> Playthrough</li>
+          <li><time datetime="2026-11-26">26 Nov</time> Final test at the zoo</li>
+        </ol>
+        <p class="gantt-note">The board was last updated on 13 November, so later work, such as the playthrough on 16 November and the final test at the zoo on 26 November, appears only as milestones.</p>
       </section>
 
-      <div class="milestones">
-        <article class="milestone">
-          <h3>Koncept og prototyper i Figma</h3>
-          <p>I Figma skitserede gruppen brugerfladen, dilemmaerne og sammenhængen mellem spillets systemer. Skitserne viser blandt andet temperaturkontrol, status for vand og bambus samt valgskærme.</p>
-        </article>
-        <article class="milestone">
-          <h3>Statusbeskeder i Unity-prototypen</h3>
-          <p>I en tidlig prototypevisning står der stadig “New Text” i beskedfeltet. En anden visning giver spilleren en forklaring på, hvorfor bambussen er holdt op med at vokse. Det gør forbindelsen mellem vand og bambusvækst synlig i brugerfladen.</p>
-          <div class="figure-grid">
+      <section id="arbejdsform" aria-labelledby="arbejdsform-overskrift">
+        <h3 id="arbejdsform-overskrift">How we worked</h3>
+        <p>Every Monday the group met in the group room and wrote the week’s tasks on the whiteboard. Tasks that turned out to be needed during the week were added to the board as they came up. Rather than formal sprints, the group worked in one-week iterations, and the larger tasks and their checklists were kept on a shared Trello board.</p>
+      </section>
+
+      <section id="uger" aria-labelledby="uger-overskrift">
+        <h3 id="uger-overskrift">Week by week</h3>
+        <p>What the group worked on each week, based on the cards that were created, moved and ticked off on the Trello board.</p>
+        <ol class="weeks">
+          <li>
+            <h4>Week 39 <span>21–27 Sep</span></h4>
+            <p>Set up the Trello board with To Do, Doing and Done lists and colour labels for the paper, Unity, research and real-life tasks. Started the introduction.</p>
+          </li>
+          <li>
+            <h4>Week 40 <span>28 Sep – 4 Oct</span></h4>
+            <p>Background research for the introduction: why an interactive system instead of text, adaptive systems, serious games, interactive systems in museums, earlier games about pandas and adaptive educational games. Started the Figma concept, the method chapter and the Unity build, including a first water shader.</p>
+          </li>
+          <li>
+            <h4>Week 41 <span>5–11 Oct</span></h4>
+            <p>Visited the zoo to look at the existing installations. In Unity: the overall game systems, the choice interface, the water logic and feeding the panda.</p>
+          </li>
+          <li>
+            <h4>Week 42 <span>12–18 Oct</span></h4>
+            <p>Set up the dilemmas in Unity, together with pollution, temperature changes between areas, rain, snow and lighting. Reorganised the board with an Implementation list and separate cards for environment, animations, sound and interface. Finished the panda animations. Added cards for the research question, evaluation, data analysis and the paper, and prepared the pre-questionnaire, telemetry points and quiz for the final test.</p>
+          </li>
+          <li>
+            <h4>Week 43 <span>19–25 Oct</span></h4>
+            <p>Prepared the usability test and the final test, including a consent form. Chose one research question, and clustering and quiz prediction as the goals of the analysis. Drafted the participant instructions and observation points. Added logging of completion time, temperature, meter values and endings. Finished the Figma concept and added in-game warnings.</p>
+          </li>
+          <li>
+            <h4>Week 44 <span>26 Oct – 1 Nov</span></h4>
+            <p>Recorded and edited the narration and added sound effects. Designed and set up the quiz. Started the machine learning project in Edge Impulse. Balanced how fast bamboo grows in each area.</p>
+          </li>
+          <li>
+            <h4>Week 45 <span>2–8 Nov</span></h4>
+            <p>Finished the environment, including rain in two areas. Added logging of the dilemmas. Matched the heart display to the heartbeat sound. Collected the changes from the usability test on a new card.</p>
+          </li>
+          <li>
+            <h4>Week 46 <span>9–15 Nov</span></h4>
+            <p>Made the changes from the usability test: removed the water and bamboo sliders, simplified the start and the endings, added a sign showing which area the player is in, shortened the introduction and made the narration follow what happens. Finished the sound and prepared the pilot test. Collected earlier student projects as references for the paper.</p>
+          </li>
+          <li>
+            <h4>Week 47 <span>16–22 Nov</span></h4>
+            <p>No Trello updates. Screenshots from a full playthrough on 16 November document the intro, temperature, area changes and a dilemma.</p>
+          </li>
+          <li>
+            <h4>Week 48 <span>23–29 Nov</span></h4>
+            <p>Ran the final test with the game on an iPad by the panda enclosure on 26 November, and recorded the existing panda signs.</p>
+          </li>
+        </ol>
+      </section>
+
+
+      <section id="beslutninger" aria-labelledby="beslutninger-overskrift">
+        <h3 id="beslutninger-overskrift">Decisions and feedback</h3>
+        <p>The main meetings with Copenhagen Zoo and the supervisor, and the decisions that came out of them, based on the group’s meeting notes.</p>
+        <ol class="decisions">
+          <li>
+            <span class="decision-date">21 Sep</span>
+            <div>
+              <h4>First idea</h4>
+              <p>The project started as a branching story for the Workers Museum in Copenhagen.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date"></span>
+            <div>
+              <h4>Change to Copenhagen Zoo</h4>
+              <p>At the first meeting, the zoo asked for something realistic that does not give the animals human traits, is intuitive, and is short enough that visitors do not stand at it for long. It should also match the zoo’s visual style.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date"></span>
+            <div>
+              <h4>First supervisor meetings</h4>
+              <p>The first research question compared the adaptive installation with a static text. The supervisor suggested looking at behaviour across the whole test instead of an A/B test, and later pointed out that the game was too complicated, that the dilemmas were interactive rather than adaptive, and that it should be clearer what can be tapped. This led to collecting telemetry and using machine learning to analyse it.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date">19 Oct</span>
+            <div>
+              <h4>Second meeting with the zoo</h4>
+              <p>The zoo agreed to testing between 11 and 27 November, after 11:00, with families at weekends and school classes on weekdays. They suggested standing by the wooden panda figure and warned that ten minutes is a long time for visitors.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date">20 Oct</span>
+            <div>
+              <h4>One research question</h4>
+              <p>The group chose a single research question about how different visitors play and how that relates to their understanding and sense of closure.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date">22 Oct</span>
+            <div>
+              <h4>Ethics</h4>
+              <p>Consent was discussed with the supervisor, including how to test with children.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date">Early Nov</span>
+            <div>
+              <h4>Usability test</h4>
+              <p>Players felt overloaded, did not understand the bamboo bar or why the temperature mattered, and wanted clearer feedback on what had gone wrong. The fixes were made in week 46.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date">5 Nov</span>
+            <div>
+              <h4>Supervisor feedback</h4>
+              <p>Test the iPad setup and the quiz separately, and formulate the problem so it applies beyond pandas.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date"></span>
+            <div>
+              <h4>Planning the final test</h4>
+              <p>The supervisor recommended at least 20 participants, preferably 30 to 40, for the clustering.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date"></span>
+            <div>
+              <h4>Pilot test</h4>
+              <p>Six participants. The last dilemma felt too long, the car sound was too loud, and players wanted to know more about how they can help pandas.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date">26 Nov</span>
+            <div>
+              <h4>Final test at the zoo</h4>
+              <p>25 visitors played the game by the panda enclosure and answered the pre-questionnaire and the story quiz.</p>
+            </div>
+          </li>
+          <li>
+            <span class="decision-date">2 Dec</span>
+            <div>
+              <h4>Supervisor feedback on the paper</h4>
+              <p>The introduction should focus less on pandas and more on the media technology, and the research question and success criteria should be made more precise. They are being revised.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <h3 class="iterations-title">Key design iterations</h3>
+      <ol class="milestones">
+        <li class="milestone">
+          <h3>Concept and prototypes in Figma</h3>
+          <p>In Figma, the group sketched the user interface, the dilemmas and how the game’s systems connect. The sketches show, among other things, the temperature control, water and bamboo status, and choice screens.</p>
+          <p>The early concept used a cartoon style. In line with the zoo’s wish for a realistic style that does not give the animals human traits, the final game uses a realistic 3D panda, while the bamboo sign for the dilemmas was kept.</p>
+          <div class="figure-grid figma-row figma-row-1">
             <figure>
-              <img src="./billeder/tidlig-brugerflade.webp" width="1329" height="741" alt="Unity-prototype med panda og et beskedfelt med teksten New Text">
-              <figcaption>Bjergscenen med statusfelter og midlertidig tekst.</figcaption>
+              <img src="./billeder/figma-koncept.jpg" width="954" height="928" loading="lazy" alt="Early Figma concept with a cartoon panda eating bamboo next to a puddle, with a health bar, a mood label saying Happy, bamboo and clean water slots, and a thermometer">
+              <figcaption>Early concept: the player looks after a cartoon panda and keeps an eye on its health, mood, bamboo, clean water and the temperature.</figcaption>
             </figure>
             <figure>
-              <img src="./billeder/tidlig-statusbesked.webp" width="1131" height="637" alt="Statusvisning med besked om, at bambusvæksten er sat på pause på grund af manglende vand">
-              <figcaption>En statusbesked forklarer, at bambusvæksten er sat på pause på grund af manglende vand.</figcaption>
+              <img src="./billeder/figma-ui.jpg" width="1236" height="690" loading="lazy" alt="UI sketch over a bamboo forest scene: a health bar with a heart, bamboo and water bars, a warning sign and a vertical temperature slider, with a placeholder 3D panda in the middle">
+              <figcaption>UI elements for the game: health, bamboo and water bars, a warning sign and the temperature slider. The 3D panda is a temporary placeholder model and not part of the final game.</figcaption>
             </figure>
           </div>
-        </article>
-        <article class="milestone">
-          <h3>Temperatur som visuel feedback</h3>
-          <p>Temperaturslideren giver spilleren en direkte måde at påvirke miljøet på. I novemberversionen kan man se tilstanden på slideren og i scenens farver. I den kolde visning får spilleren også en besked om sammenhængen mellem temperatur og bambusvækst.</p>
-          <div class="figure-grid">
+          <div class="figure-grid figma-row figma-row-2">
             <figure>
-              <img src="./billeder/lav-temperatur.webp" width="1660" height="949" alt="Bjergområdet med kølige blå farver og slideren tæt på den kolde ende">
-              <figcaption>Ved lav temperatur skifter miljøet til kølige farver, og en tekstbesked forklarer temperaturens betydning for bambus.</figcaption>
+              <img src="./billeder/figma-dilemma-ui.jpg" width="1118" height="625" loading="lazy" alt="Dilemma box shaped like a paper sign between two bamboo poles, with two choice buttons, placed over the mountain scene in Unity">
+              <figcaption>The dilemma box, designed as a sign between two bamboo poles and tried out on top of the Unity scene.</figcaption>
             </figure>
             <figure>
-              <img src="./billeder/hoej-temperatur.webp" width="1660" height="951" alt="Bjergområdet med varme orange farver og slideren i den varme ende">
-              <figcaption>Ved høj temperatur vises samme område med varmere lys og en anden placering på slideren.</figcaption>
+              <img src="./billeder/figma-dilemma-vej.jpg" width="1575" height="930" loading="lazy" alt="Figma sketch of the road dilemma: two choice icons, a road through the forest and a road around it, with notes on each choice, next to a mockup of a stressed panda running through smoke">
+              <figcaption>Early sketch of the road dilemma, with the two choices and how the scene should react. In the final game, the road became dilemma 4.</figcaption>
             </figure>
           </div>
-        </article>
-      </div>
+        </li>
+        <li class="milestone">
+          <h3>Status messages in the Unity prototype</h3>
+          <p>In an early prototype view, the message box still says “New Text”. Another view explains to the player why the bamboo has stopped growing. This makes the link between water and bamboo growth visible in the user interface.</p>
+          <div class="figure-grid">
+            <figure>
+              <img src="./billeder/tidlig-brugerflade.webp" width="1329" height="741" loading="lazy" alt="Unity prototype with a panda and a message box with the text New Text">
+              <figcaption>The mountain scene with status fields and placeholder text.</figcaption>
+            </figure>
+            <figure>
+              <img src="./billeder/tidlig-statusbesked.webp" width="1131" height="637" loading="lazy" alt="Status view with a message saying that bamboo growth is paused because there is no water">
+              <figcaption>A status message explains that bamboo growth is paused because there is no water.</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li class="milestone">
+          <h3>Temperature as visual feedback</h3>
+          <p>The temperature slider gives the player a direct way to affect the environment. In the November version, the state can be seen on the slider and in the colours of the scene. In the cold view, the player also gets a message about the link between temperature and bamboo growth.</p>
+          <div class="figure-grid">
+            <figure>
+              <img src="./billeder/lav-temperatur.jpg" width="1630" height="914" loading="lazy" alt="The mountain area in cool blue colours with the slider near the cold end">
+              <figcaption>At a low temperature, the environment shifts to cool colours, and a text message explains what temperature means for bamboo.</figcaption>
+            </figure>
+            <figure>
+              <img src="./billeder/hoej-temperatur.jpg" width="1613" height="906" loading="lazy" alt="The mountain area in warm orange colours with the slider at the warm end">
+              <figcaption>At a high temperature, the same area is shown in warmer light with the slider in a different position.</figcaption>
+            </figure>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="portfolio-section" id="produkt" aria-labelledby="produkt-overskrift">
-      <h2 id="produkt-overskrift">Resultater</h2>
-      <p>Den spilbare prototype går fra en kort introduktion til pasning af pandaen og valg undervejs. Billeder fra en gennemspilning den 16. november viser, hvordan spillet skifter mellem fortælling, områdeovergange og interaktive valg.</p>
+      <h2 id="produkt-overskrift">The prototype</h2>
+      <p>The playable prototype moves from a short introduction to looking after the panda and making choices along the way. Images from a playthrough on 16 November show how the game moves between story, area transitions and interactive choices.</p>
+      <h3 class="results-title">Story structure</h3>
+      <figure class="story-figure">
+          <div class="story-scroll">
+            <svg class="story-map" viewBox="0 0 960 440" role="img" aria-labelledby="story-title story-desc">
+              <title id="story-title">Story structure of the game</title>
+              <desc id="story-desc">Five dilemmas lead to three endings. Dilemma 1a: staying on the mountain leads to dilemma 1b, going to the valley leads to dilemma 2. Dilemma 1b: going to the valley leads to dilemma 2, staying on the mountain leads to the mountain ending. Dilemma 2: staying with the other panda leads to dilemma 3, going to the valley alone leads to dilemma 5. Dilemma 3: staying with the panda leads to the panda ending, going to the valley leads to dilemma 4. Dilemma 4: building the road around or through the forest both lead to dilemma 5. Dilemma 5: staying with the panda leads to the panda ending, staying in the valley leads to the valley ending, and going to the mountain leads to the mountain ending.</desc>
+              <defs>
+                <marker id="story-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" class="story-arrowhead"/>
+                </marker>
+              </defs>
+              <g class="story-edges" marker-end="url(#story-arrow)">
+                <path d="M84,200 L176,200"/>
+                <path d="M76,212 Q195,300 310,212"/>
+                <path d="M204,200 L306,200"/>
+                <path d="M196,212 C260,330 600,440 842,338"/>
+                <path d="M334,200 L436,200"/>
+                <path d="M326,212 C380,330 640,330 703,213"/>
+                <path d="M462,193 C540,130 700,20 842,66"/>
+                <path d="M464,200 L566,200"/>
+                <path d="M592,193 Q645,152 698,193"/>
+                <path d="M592,207 Q645,248 698,207"/>
+                <path d="M722,190 C770,170 800,110 846,82"/>
+                <path d="M724,200 L842,200"/>
+                <path d="M722,210 C770,230 800,290 846,318"/>
+              </g>
+              <g class="story-edge-labels">
+                <text x="130" y="218">Stay on mountain</text>
+                <text x="138" y="276">Go to valley</text>
+                <text x="255" y="218">Go to valley</text>
+                <text x="610" y="398">Stay on mountain</text>
+                <text x="385" y="218">Stay with panda</text>
+                <text x="515" y="318">Go to valley alone</text>
+                <text x="640" y="52">Stay with panda</text>
+                <text x="515" y="218">Go to valley</text>
+                <text x="645" y="162">Around</text>
+                <text x="645" y="246">Through</text>
+                <text x="804" y="150" text-anchor="start">Stay with panda</text>
+                <text x="783" y="192">Stay in valley</text>
+                <text x="770" y="284" text-anchor="end">Go to mountain</text>
+              </g>
+              <g class="story-nodes">
+                <circle cx="70" cy="200" r="13"/>
+                <circle cx="190" cy="200" r="13"/>
+                <circle cx="320" cy="200" r="13"/>
+                <circle cx="450" cy="200" r="13"/>
+                <circle cx="580" cy="200" r="13"/>
+                <circle cx="710" cy="200" r="13"/>
+              </g>
+              <g class="story-endings">
+                <circle cx="860" cy="70" r="15"/>
+                <circle cx="860" cy="200" r="15"/>
+                <circle cx="860" cy="330" r="15"/>
+              </g>
+              <g class="story-node-labels">
+                <text x="70" y="158"><tspan class="story-strong">Dilemma 1a*</tspan><tspan x="70" dy="16">Little bamboo left</tspan></text>
+                <text x="190" y="158"><tspan class="story-strong">Dilemma 1b*</tspan><tspan x="190" dy="16">Even less bamboo</tspan></text>
+                <text x="320" y="158"><tspan class="story-strong">Dilemma 2</tspan><tspan x="320" dy="16">Another panda</tspan></text>
+                <text x="450" y="158"><tspan class="story-strong">Dilemma 3</tspan><tspan x="450" dy="16">Not enough food</tspan></text>
+                <text x="572" y="158"><tspan class="story-strong">Dilemma 4</tspan><tspan x="572" dy="16">The road</tspan></text>
+                <text x="716" y="158"><tspan class="story-strong">Dilemma 5</tspan><tspan x="716" dy="16">Where to stay</tspan></text>
+              </g>
+              <g class="story-ending-labels">
+                <text x="884" y="66"><tspan class="story-strong">Panda</tspan><tspan x="884" dy="16">ending</tspan></text>
+                <text x="884" y="196"><tspan class="story-strong">Valley</tspan><tspan x="884" dy="16">ending</tspan></text>
+                <text x="884" y="326"><tspan class="story-strong">Mountain</tspan><tspan x="884" dy="16">ending</tspan></text>
+              </g>
+              <text class="story-footnote" x="20" y="432">* Three versions of the text depending on the temperature. The structure stays the same.</text>
+            </svg>
+          </div>
+          <figcaption>The story is a directed network: branches split and merge again, and every route ends in one of three written endings. The mountain and panda endings can be reached by both a short and a long route.</figcaption>
+        </figure>
+      <h3 class="results-title">The dilemmas</h3>
+      <ol class="dilemmas">
+        <li><strong>On the mountain.</strong> The bamboo is running out. Should the panda stay or travel down to the valley? The text has three versions, depending on the temperature the player has set: the cold has frozen the water, the mild weather is fine but the panda has eaten most of the bamboo, or the heat has caused a drought. If the panda stays, there is even less bamboo, and staying again leads to the mountain ending.</li>
+        <li><strong>Another panda.</strong> On the way down, the panda meets another panda. Staying together leads to the next dilemma, while going on alone leads straight to the last one.</li>
+        <li><strong>Not enough food.</strong> The two pandas have been together for a while, and the bamboo is almost gone. Staying together leads to the panda ending.</li>
+        <li><strong>The road.</strong> A nearby village needs a road. Should it go straight through the forest, or the longer and more expensive way around it?</li>
+        <li><strong>Where to stay.</strong> The bamboo in the valley has started to wither, and the panda has to decide where to be next season.</li>
+      </ol>
+      <p>Each answer is followed by a short explanation of how real pandas live, so that the player learns why the choice matters. All three endings close with the same message: visiting the zoo supports the panda breeding programme, and the FSC label on bamboo products shows that important habitats have not been destroyed.</p>
       <div class="figure-grid">
         <figure>
-          <img src="./billeder/intro.webp" width="1660" height="966" alt="Introduktion med et tåget bjerglandskab og en knap til at springe introen over">
-          <figcaption>Introen præsenterer det kinesiske bjerglandskab, før spilleren får kontrol.</figcaption>
+          <img src="./billeder/intro.jpg" width="1613" height="905" loading="lazy" alt="Introduction with a misty mountain landscape and a button to skip the intro">
+          <figcaption>The intro presents the Chinese mountain landscape before the player takes control.</figcaption>
         </figure>
         <figure>
-          <img src="./billeder/overgang.webp" width="1660" height="969" alt="Kameraet følger pandaen på afstand gennem bjerglandskabet med fortællertekst nederst">
-          <figcaption>En sekvens følger pandaen gennem landskabet, mens fortællingen beskriver dens søgen efter bambus.</figcaption>
+          <img src="./billeder/overgang.jpg" width="1626" height="914" loading="lazy" alt="The camera follows the panda from a distance through the mountain landscape, with narration text at the bottom">
+          <figcaption>A sequence follows the panda through the landscape while the narration describes its search for bamboo.</figcaption>
         </figure>
         <figure>
-          <img src="./billeder/dilemma.webp" width="1660" height="959" alt="Valgskærmen En anden panda med knapperne Bliv og Gå">
-          <figcaption>I dilemmaet “En anden panda” skal spilleren vælge, om pandaerne skal blive sammen eller gå hver til sit.</figcaption>
+          <img src="./billeder/dilemma.jpg" width="1624" height="913" loading="lazy" alt="The choice screen “En anden panda” (Another panda) with the buttons “Bliv” (Stay) and “Gå” (Leave)">
+          <figcaption>In the dilemma “Another panda”, the player chooses whether the pandas should stay together or go their separate ways.</figcaption>
         </figure>
         <figure>
-          <img src="./billeder/spilvisning-dal.webp" width="1660" height="951" alt="Panda i dalområdet med behovsindikatorer og temperaturkontrol">
-          <figcaption>I dalområdet er styringen genkendelig fra bjergområdet, mens miljøet omkring pandaen har ændret sig.</figcaption>
+          <img src="./billeder/spilvisning-dal.jpg" width="1604" height="902" loading="lazy" alt="A panda in the valley area with need indicators and the temperature control">
+          <figcaption>In the valley area, the controls are familiar from the mountain area, while the environment around the panda has changed.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="portfolio-section" id="reproduktion" aria-labelledby="reproduktion-overskrift">
-      <h2 id="reproduktion-overskrift">Sådan køres projektet</h2>
-      <p>Hent Unity-projektet fra linket øverst på siden. Åbn projektet i Unity Hub med den version, der står i <code>ProjectSettings/ProjectVersion.txt</code>. Åbn <code>Assets/Scenes/StartMenu.unity</code> i editoren, og tryk <strong>Play</strong> for at starte fra spillets menu.</p>
+    <section class="portfolio-section" id="evaluering" aria-labelledby="evaluering-overskrift">
+      <h2 id="evaluering-overskrift">Evaluation</h2>
+      <p>The game was tested in three rounds. Each round used the same order: consent, a pre-questionnaire, playing the game, a quiz about the story and a closing question or interview.</p>
+      <div class="test-rounds">
+        <article class="card">
+          <h3>Usability test</h3>
+          <p class="test-meta">Early November · think-aloud, SUS and interview</p>
+          <p>Players liked the look of the game and the panda, but felt overloaded by information, did not understand the bamboo bar, and did not see why the temperature mattered. Several wanted to know what they had done wrong. The group removed the water and bamboo sliders, simplified the start and the endings, and made the narration follow what happens.</p>
+        </article>
+        <article class="card">
+          <h3>Pilot test</h3>
+          <p class="test-meta">6 participants</p>
+          <p>Players found the game easy to use and the environment engaging. The last dilemma felt too long, the car sound was too loud, and several players wanted to know more about how they can help pandas. The group listed changes for the next build, such as checking the length of the dilemmas and the car sound in the valley.</p>
+        </article>
+        <article class="card">
+          <h3>Final test</h3>
+          <p class="test-meta">26 November at the zoo · 25 participants</p>
+          <p>Visitors answered a pre-questionnaire, played while the game logged their actions and the group observed, and then answered a short quiz adapted to the route they had taken, ending with a rating of whether the game felt like a complete experience.</p>
+        </article>
+      </div>
+      <p>For the final test, the group set four success criteria in advance. They are being refined after supervisor feedback on 2 December.</p>
+      <dl class="criteria">
+        <div class="card">
+          <dt>Behaviour profiles</dt>
+          <dd>The clustering identifies 2–4 groups, each with at least 3 participants.</dd>
+          <dd class="criteria-result is-pending">Analysis in progress</dd>
+        </div>
+        <div class="card">
+          <dt>Cluster stability</dt>
+          <dd>At least 80% of participants are assigned to the same group when the clustering is repeated.</dd>
+          <dd class="criteria-result is-pending">Analysis in progress</dd>
+        </div>
+        <div class="card">
+          <dt>Intelligibility</dt>
+          <dd>At least 70% of participants answer at least 70% of the questions about the story correctly.</dd>
+          <dd class="criteria-result is-met">Met: 24 of 25 participants (96%)</dd>
+        </div>
+        <div class="card">
+          <dt>Closure</dt>
+          <dd>At least 70% of participants agree or strongly agree that “It felt like a complete experience”.</dd>
+          <dd class="criteria-result is-met">Met: 21 of 25 participants (84%)</dd>
+        </div>
+      </dl>
+      <h3 class="results-title">Quiz results from the final test</h3>
+      <p>25 participants completed the story quiz. Because the story branches, participants were asked between four and six questions, depending on the route they took. Ten participants answered every question correctly, and only one answered fewer than 70% correctly.</p>
+      <p>The hardest question asked what visitors can do to help pandas and their habitat, and had two correct options: visiting zoos that support panda breeding, and looking for the FSC label on bamboo products. 13 of 25 participants chose both. This question was also the hardest in the earlier test. All other questions were answered correctly by at least two thirds of the participants who got them.</p>
+      <p>On the closure statement “It felt like a complete experience”, 7 participants strongly agreed, 14 agreed and 4 answered neutrally. Nobody disagreed.</p>
+      <p class="gantt-note">The clustering of gameplay behaviour is still being analysed, and its results will be added here.</p>
     </section>
 
-    <section class="portfolio-section" id="begraensninger" aria-labelledby="begraensninger-overskrift">
-      <h2 id="begraensninger-overskrift">Begrænsninger</h2>
-      <p>Spillerens valg påvirker, hvilke dilemmaer og slutninger der vises. Spillere kan derfor have set forskelligt indhold, når de besvarer spørgsmål efter spillet.</p>
-    </section>
+    <div class="intro-grid">
+      <section class="card" id="reproduktion" aria-labelledby="reproduktion-overskrift">
+        <h2 id="reproduktion-overskrift">How to run the project</h2>
+        <ol class="steps">
+          <li>Download the Unity project from <a href="https://github.com/kfa802/7th-Semeter-Project">GitHub</a>.</li>
+          <li>Open the project in Unity Hub with the version listed in <code>ProjectSettings/ProjectVersion.txt</code>.</li>
+          <li>Open <code>Assets/Scenes/StartMenu.unity</code> in the editor.</li>
+          <li>Press <strong>Play</strong> to start from the game’s menu.</li>
+        </ol>
+      </section>
+
+      <section class="card" id="begraensninger" aria-labelledby="begraensninger-overskrift">
+        <h2 id="begraensninger-overskrift">Limitations</h2>
+        <p>The player’s choices affect which dilemmas and endings are shown. Players may therefore have seen different content when they answer questions after the game.</p>
+      </section>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="page-width">
+      <p>The Panda Project · Semester portfolio 2026 · <a href="https://github.com/kfa802/7th-Semeter-Project">Code on GitHub</a></p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <form method="dialog"><button class="lightbox-close" aria-label="Close">×</button></form>
+    <img alt="">
+    <p class="lightbox-caption"></p>
+  </dialog>
+
+  <script>
+    // Videos start muted when they scroll into view and pause when they leave it.
+    // Respects "reduce motion": then they only start when the viewer presses play.
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(entries => {
+        for (const e of entries) {
+          const v = e.target;
+          if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); }
+          else if (!v.paused) v.pause();
+        }
+      }, { threshold: 0.6 });
+      document.querySelectorAll(".video-card video").forEach(v => obs.observe(v));
+    }
+
+    // Click an image to see it at full size.
+    const box = document.getElementById("lightbox");
+    if (box.showModal) {
+      document.querySelectorAll("main figure img, .hero-figure img").forEach(img => {
+        img.classList.add("zoomable");
+        img.tabIndex = 0;
+        const open = () => {
+          box.querySelector("img").src = img.src;
+          box.querySelector("img").alt = img.alt;
+          box.querySelector(".lightbox-caption").textContent =
+            img.closest("figure")?.querySelector("figcaption")?.textContent || "";
+          box.showModal();
+        };
+        img.addEventListener("click", open);
+        img.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+      });
+      box.addEventListener("click", e => { if (e.target === box) box.close(); });
+    }
+  </script>
 </body>
 </html>
