@@ -759,6 +759,32 @@ main figure.story-figure {
   margin-block-start: 2.75rem;
 }
 
+/* References */
+
+.references {
+  max-width: var(--measure);
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.references li {
+  padding-block: 0.6rem;
+  padding-inline-start: 1.5rem;
+  text-indent: -1.5rem;
+  border-block-start: 1px solid var(--rule);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.references .ref-use {
+  display: block;
+  margin-block-start: 0.15rem;
+  text-indent: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 /* Group members */
 
 .team {

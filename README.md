@@ -14,6 +14,7 @@ The portfolio documents the development process and can be printed or saved as P
 - the three test rounds, the success criteria and the results of the final test
 - the two behaviour profiles found by clustering the gameplay data
 - a discussion of the results, the conclusion and the limitations of the study
+- the main references behind the concepts and methods on the page
 
 The Unity project itself is in a separate repository: https://github.com/kfa802/7th-Semeter-Project
 
