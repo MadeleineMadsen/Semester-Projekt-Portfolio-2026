@@ -650,6 +650,16 @@ main figure.story-figure {
   margin-block-start: 0.5rem;
 }
 
+.dilemmas ul {
+  margin-block: 0.4rem;
+  padding-inline-start: 1.1rem;
+  list-style: disc;
+}
+
+.dilemmas ul li::marker {
+  color: var(--muted);
+}
+
 .dilemmas li::marker {
   color: var(--accent);
   font-weight: 700;
