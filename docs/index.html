@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
-  <link rel="stylesheet" href="./style.css?v=2026-12-03">
+  <link rel="stylesheet" href="./style.css?v=2026-12-10e">
 </head>
 <body>
   <a class="skip-link" href="#indhold">Skip to content</a>
@@ -32,6 +32,8 @@
           <li><a href="#udvikling">Development</a></li>
           <li><a href="#produkt">Prototype</a></li>
           <li><a href="#evaluering">Evaluation</a></li>
+          <li><a href="#diskussion">Discussion</a></li>
+          <li><a href="#konklusion">Conclusion</a></li>
           <li><a href="#reproduktion">Run the project</a></li>
         </ul>
       </nav>
@@ -68,7 +70,7 @@
         <p>Zoos give visitors a rare chance to learn about endangered species, but that chance is often left to an information panel. The biggest threats to the giant panda, such as habitat loss and fragmentation, cannot be seen from the enclosure.</p>
         <p>Developed in collaboration with Copenhagen Zoo, the project explores whether an adaptive, dilemma-based game can let visitors experience the consequences of these threats instead of only reading about them.</p>
         <blockquote class="research-question">
-          <p>How can visitors’ gameplay behaviour be clustered into profiles to adapt a dilemma-based zoo installation, and how does this adaptation affect their sense of narrative intelligibility and closure?</p>
+          <p>Do behaviourally derived player profiles differ in how intelligible they find an adaptive narrative system and in how much closure they experience?</p>
         </blockquote>
       </section>
 
@@ -313,15 +315,169 @@
         <p class="gantt-note">The board was last updated on 13 November, so later work, such as the playthrough on 16 November and the final test at the zoo on 26 November, appears only as milestones.</p>
       </section>
 
+      <section id="kalender" aria-labelledby="kalender-overskrift">
+        <h3 id="kalender-overskrift">Plan compared with what happened</h3>
+        <p>At the start of the semester the group made a shared calendar with the project work for each week, the course lectures and the fixed dates. The table compares that plan with what the group actually did each week, based on the Trello board and the meeting notes.</p>
+        <div class="table-wrap" role="region" aria-labelledby="kalender-overskrift" tabindex="0">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th scope="col">Week</th>
+                <th scope="col">Planned</th>
+                <th scope="col">What happened</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Week 38<small>14–18 Sep</small></th>
+                <td>Form the group, write a collaboration agreement and start the analysis and research.</td>
+                <td>Formed the group, wrote the collaboration agreement and started the research.</td>
+                <td><span class="plan-status is-ok">As planned</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 39<small>21–25 Sep</small></th>
+                <td>Plan the project, start the analysis and research and look at design options.</td>
+                <td>Set up the Trello board and started the introduction. The first idea was a branching story for the Workers Museum.</td>
+                <td><span class="plan-status is-ok">As planned</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 40<small>28 Sep – 2 Oct</small></th>
+                <td>Develop the concept. Meeting with Lasse on 28 September.</td>
+                <td>First supervisor meeting with Luis on 28 September. Background research for the introduction, the Figma concept and the method chapter. The Unity build was also started.</td>
+                <td><span class="plan-status is-early">Unity started early</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 41<small>5–9 Oct</small></th>
+                <td>Unity and design.</td>
+                <td>Visited the zoo to look at the existing installations. Supervisor meeting on 8 October. Built the game systems, the choice interface, the water logic and feeding.</td>
+                <td><span class="plan-status is-ok">As planned</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 42<small>12–16 Oct</small></th>
+                <td>Unity and design. Supervisor meeting with Luis on 15 October.</td>
+                <td>Supervisor meeting on 15 October as planned. Set up the dilemmas, weather and lighting and finished the panda animations. Also prepared the pre-questionnaire, telemetry and quiz for the final test.</td>
+                <td><span class="plan-status is-early">Test prep started early</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 43<small>19–23 Oct</small></th>
+                <td>Unity and design. Usability test on 23 October.</td>
+                <td>Second meeting with the zoo, chose one research question and discussed ethics at the supervisor meeting on 22 October. Prepared the usability test, but did not run it.</td>
+                <td><span class="plan-status is-late">Usability test moved</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 44<small>26–30 Oct</small></th>
+                <td>Unity and design.</td>
+                <td>Recorded the narration, added sound effects and set up the quiz. Started the machine learning project.</td>
+                <td><span class="plan-status is-ok">As planned</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 45<small>2–6 Nov</small></th>
+                <td>Unity and design.</td>
+                <td>Finished the environment and added logging of the dilemmas. Ran the usability test on 4 November. Supervisor meeting on 5 November.</td>
+                <td><span class="plan-status is-late">Usability test held here</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 46<small>9–13 Nov</small></th>
+                <td>Product finished on 11 November. Prepare the test and write the paper.</td>
+                <td>Made the changes from the usability test and prepared the pilot test, so the game was still changing after 11 November.</td>
+                <td><span class="plan-status is-late">Product not finished</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 47<small>16–20 Nov</small></th>
+                <td>Final test.</td>
+                <td>Played through the full game on 16 November. Ran the pilot test of the finished game and had a supervisor meeting on 19 November. The final test did not take place this week.</td>
+                <td><span class="plan-status is-late">Final test moved</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 48<small>23–27 Nov</small></th>
+                <td>Final test and report. Demo Day on 24 November.</td>
+                <td>Presented at Demo Day on 24 November and ran the final test at the zoo on 26 November.</td>
+                <td><span class="plan-status is-late">Final test one week late</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 49<small>30 Nov – 4 Dec</small></th>
+                <td>Audio-visual production and report writing.</td>
+                <td>Worked on the audio-visual production and wrote the report. Supervisor feedback from Luis on 2 December.</td>
+                <td><span class="plan-status is-ok">As planned</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 50<small>7–11 Dec</small></th>
+                <td>Finish and proofread the report. The group’s own deadline on 11 December.</td>
+                <td>Supervisor meeting on 7 December. Finishing the report. Some parts may not be finished by 11 December.</td>
+                <td><span class="plan-status is-open">In progress</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Week 51<small>14–18 Dec</small></th>
+                <td>Buffer week. Official hand-in on 18 December.</td>
+                <td>Kept free for anything not finished by 11 December.</td>
+                <td><span class="plan-status is-open">Buffer</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h4 class="plan-summary-title">How well the group followed the plan</h4>
+        <p>The project followed the planned order: research and concept first, then development in Unity, then testing, and finally the report. The first half of the semester went almost as planned. The tests were where the plan changed:</p>
+        <ul class="plan-deviations">
+          <li><strong>The usability test was about two weeks late.</strong> It was planned for 23 October but held on 4 November, so the changes it led to were made in week 46.</li>
+          <li><strong>The product was not finished on 11 November.</strong> The changes from the usability test and the pilot test were still being made, so the game kept changing until shortly before the final test.</li>
+          <li><strong>The final test was one week late.</strong> It was planned for week 47 but held at the zoo on 26 November, in week 48. This was still within the period the zoo had agreed to, 11–27 November.</li>
+          <li><strong>Some work started earlier than planned.</strong> The Unity build started in week 40 instead of week 41, and the pre-questionnaire, telemetry and quiz for the final test were prepared from week 42, long before the planned test preparation in week 46.</li>
+          <li><strong>The report may not be fully finished by the group’s own deadline.</strong> Week 51 was planned as a buffer before the official hand-in on 18 December, and it can be used for what remains.</li>
+        </ul>
+      </section>
+
       <section id="arbejdsform" aria-labelledby="arbejdsform-overskrift">
         <h3 id="arbejdsform-overskrift">How we worked</h3>
         <p>Every Monday the group met in the group room and wrote the week’s tasks on the whiteboard. Tasks that turned out to be needed during the week were added to the board as they came up. Rather than formal sprints, the group worked in one-week iterations, and the larger tasks and their checklists were kept on a shared Trello board.</p>
+        <p>The group met the supervisor, Luis, eight times: on 28 September, 8, 15 and 22 October, 5 and 19 November, and 2 and 7 December.</p>
+      </section>
+
+      <section id="gruppe" aria-labelledby="gruppe-overskrift">
+        <h3 id="gruppe-overskrift">Who did what</h3>
+        <p>The group had six members. All of them took part in the final test at Copenhagen Zoo.</p>
+        <ul class="team">
+          <li>
+            <h4>Cille Odér Olsen</h4>
+            <p class="team-role">Sound Queen and ML Wizard</p>
+            <p>Created and edited the sound, voiced the narrator, contributed to the machine learning analysis, and contributed to the final writing (Methods, Results and Discussion).</p>
+          </li>
+          <li>
+            <h4>Erika Brinck Nicolaisen</h4>
+            <p class="team-role">UI Creator and Report Master</p>
+            <p>Designed the user interface, conducted the usability test, and was responsible for the report structure and final writing (Introduction, Previous Research, Design and Development, Discussion and Conclusion).</p>
+          </li>
+          <li>
+            <h4>Kristine Fogh Andersen</h4>
+            <p class="team-role">Unity Manager and AV Darling</p>
+            <p>Responsible for Unity development and audiovisual content, conducted the usability test, and contributed to the final writing (Introduction, Design and Development).</p>
+          </li>
+          <li>
+            <h4>Madeleine Simone Madsen</h4>
+            <p class="team-role">Guardian of GitHub Pages</p>
+            <p>Responsible for the GitHub Pages website and its deployment, created the water shader, and wrote the first draft of Previous Research.</p>
+          </li>
+          <li>
+            <h4>Mie Møller Enevoldsen</h4>
+            <p class="team-role">The Octopus</p>
+            <p>Responsible for telemetry, data handling and machine learning analysis, assisted with Unity development, and contributed to the final writing (Design and Development, Methods and Results).</p>
+          </li>
+          <li>
+            <h4>Sofie Thisted Hansen</h4>
+            <p class="team-role">Right Hand of the Unity Manager</p>
+            <p>Responsible for creating and finding assets, assisted with Unity development, conducted the usability test, and contributed to the final writing (Methods and Results).</p>
+          </li>
+        </ul>
       </section>
 
       <section id="uger" aria-labelledby="uger-overskrift">
         <h3 id="uger-overskrift">Week by week</h3>
-        <p>What the group worked on each week, based on the cards that were created, moved and ticked off on the Trello board.</p>
+        <p>What the group worked on each week, based on the cards that were created, moved and ticked off on the Trello board. Week 38, before the board was set up, and weeks 49 and 50, after it was last updated, are based on the group’s semester calendar and meeting notes.</p>
         <ol class="weeks">
+          <li>
+            <h4>Week 38 <span>14–20 Sep</span></h4>
+            <p>Formed the group and wrote a collaboration agreement. Started the analysis and research.</p>
+          </li>
           <li>
             <h4>Week 39 <span>21–27 Sep</span></h4>
             <p>Set up the Trello board with To Do, Doing and Done lists and colour labels for the paper, Unity, research and real-life tasks. Started the introduction.</p>
@@ -348,7 +504,7 @@
           </li>
           <li>
             <h4>Week 45 <span>2–8 Nov</span></h4>
-            <p>Finished the environment, including rain in two areas. Added logging of the dilemmas. Matched the heart display to the heartbeat sound. Collected the changes from the usability test on a new card.</p>
+            <p>Finished the environment, including rain in two areas. Added logging of the dilemmas. Matched the heart display to the heartbeat sound. Ran the usability test on 4 November and collected the changes from it on a new card.</p>
           </li>
           <li>
             <h4>Week 46 <span>9–15 Nov</span></h4>
@@ -356,11 +512,19 @@
           </li>
           <li>
             <h4>Week 47 <span>16–22 Nov</span></h4>
-            <p>No Trello updates. Screenshots from a full playthrough on 16 November document the intro, temperature, area changes and a dilemma.</p>
+            <p>No Trello updates. Screenshots from a full playthrough on 16 November document the intro, temperature, area changes and a dilemma. Ran the pilot test of the finished game on 19 November.</p>
           </li>
           <li>
             <h4>Week 48 <span>23–29 Nov</span></h4>
-            <p>Ran the final test with the game on an iPad by the panda enclosure on 26 November, and recorded the existing panda signs.</p>
+            <p>Presented the project at Demo Day on 24 November. Ran the final test with the game on an iPad by the panda enclosure on 26 November, and recorded the existing panda signs.</p>
+          </li>
+          <li>
+            <h4>Week 49 <span>30 Nov – 6 Dec</span></h4>
+            <p>Worked on the audio-visual production and wrote the report. At the supervisor meeting with Luis on 2 December, the group was asked to focus the introduction more on the media technology than on pandas, and to make the research question and success criteria more precise.</p>
+          </li>
+          <li>
+            <h4>Week 50 <span>7–13 Dec</span></h4>
+            <p>Supervisor meeting on 7 December. Finishing and proofreading the report before the group’s own deadline on 11 December. Anything not finished can be done in the buffer week before the official hand-in on 18 December.</p>
           </li>
         </ol>
       </section>
@@ -385,7 +549,7 @@
             </div>
           </li>
           <li>
-            <span class="decision-date"></span>
+            <span class="decision-date">28 Sep – 15 Oct</span>
             <div>
               <h4>First supervisor meetings</h4>
               <p>The first research question compared the adaptive installation with a static text. The supervisor suggested looking at behaviour across the whole test instead of an A/B test, and later pointed out that the game was too complicated, that the dilemmas were interactive rather than adaptive, and that it should be clearer what can be tapped. This led to collecting telemetry and using machine learning to analyse it.</p>
@@ -413,7 +577,7 @@
             </div>
           </li>
           <li>
-            <span class="decision-date">Early Nov</span>
+            <span class="decision-date">4 Nov</span>
             <div>
               <h4>Usability test</h4>
               <p>Players felt overloaded, did not understand the bamboo bar or why the temperature mattered, and wanted clearer feedback on what had gone wrong. The fixes were made in week 46.</p>
@@ -434,7 +598,7 @@
             </div>
           </li>
           <li>
-            <span class="decision-date"></span>
+            <span class="decision-date">19 Nov</span>
             <div>
               <h4>Pilot test</h4>
               <p>Six participants. The last dilemma felt too long, the car sound was too loud, and players wanted to know more about how they can help pandas.</p>
@@ -451,7 +615,7 @@
             <span class="decision-date">2 Dec</span>
             <div>
               <h4>Supervisor feedback on the paper</h4>
-              <p>The introduction should focus less on pandas and more on the media technology, and the research question and success criteria should be made more precise. They are being revised.</p>
+              <p>The introduction should focus less on pandas and more on the media technology, and the research question and success criteria should be made more precise. The research question was rewritten to ask whether the player profiles differ, and the criteria were split into model criteria for the clustering and success criteria for the story.</p>
             </div>
           </li>
         </ol>
@@ -625,48 +789,92 @@
       <div class="test-rounds">
         <article class="card">
           <h3>Usability test</h3>
-          <p class="test-meta">Early November · think-aloud, SUS and interview</p>
-          <p>Players liked the look of the game and the panda, but felt overloaded by information, did not understand the bamboo bar, and did not see why the temperature mattered. Several wanted to know what they had done wrong. The group removed the water and bamboo sliders, simplified the start and the endings, and made the narration follow what happens.</p>
+          <p class="test-meta">4 November · think-aloud, SUS and interview</p>
+          <p>A test of the user interface. Players liked the look of the game and the panda, but felt overloaded by information, did not understand the bamboo bar, and did not see why the temperature mattered. Several wanted to know what they had done wrong. The group removed the water and bamboo sliders, simplified the start and the endings, and made the narration follow what happens.</p>
+          <p class="sus"><strong>SUS score: 31.7</strong> on average (3 responses, range 20–40), well below the commonly used average of 68.</p>
         </article>
         <article class="card">
           <h3>Pilot test</h3>
-          <p class="test-meta">6 participants</p>
-          <p>Players found the game easy to use and the environment engaging. The last dilemma felt too long, the car sound was too loud, and several players wanted to know more about how they can help pandas. The group listed changes for the next build, such as checking the length of the dilemmas and the car sound in the valley.</p>
+          <p class="test-meta">19 November · 6 participants · SUS</p>
+          <p>A test of the finished game. Players found it easy to use and the environment engaging. The last dilemma felt too long, the car sound was too loud, and several players wanted to know more about how they can help pandas. The group listed changes for the next build, such as checking the length of the dilemmas and the car sound in the valley.</p>
+          <p class="sus"><strong>SUS score: 88.3</strong> on average (6 responses, range 80–97.5), well above the average of 68. The usability test covered only the interface, so the two scores are not directly comparable, but the finished game was rated far easier to use.</p>
         </article>
         <article class="card">
           <h3>Final test</h3>
           <p class="test-meta">26 November at the zoo · 25 participants</p>
-          <p>Visitors answered a pre-questionnaire, played while the game logged their actions and the group observed, and then answered a short quiz adapted to the route they had taken, ending with a rating of whether the game felt like a complete experience.</p>
+          <p>Every visitor aged 7 or older who passed the test location was asked to take part. 26 visitors aged 7 to 70 took part, and data from one was lost. Visitors answered a pre-questionnaire, played while the game logged their actions and the group observed, and then answered a short quiz adapted to the route they had taken, ending with a rating of whether the game felt like a complete experience.</p>
         </article>
       </div>
-      <p>For the final test, the group set four success criteria in advance. They are being refined after supervisor feedback on 2 December.</p>
+      <p>For the final test, the group set two model criteria for the clustering and two success criteria for the story. The model criteria were used to choose a clustering model that avoids small, unstable groups. For the story, a threshold of 70% was chosen because it requires a clear majority while allowing for some errors. A one-tailed binomial test checked whether the results were significantly above 70%.</p>
       <dl class="criteria">
         <div class="card">
           <dt>Behaviour profiles</dt>
           <dd>The clustering identifies 2–4 groups, each with at least 3 participants.</dd>
-          <dd class="criteria-result is-pending">Analysis in progress</dd>
+          <dd class="criteria-result is-met">Met: two groups, with 8 and 17 participants</dd>
         </div>
         <div class="card">
           <dt>Cluster stability</dt>
           <dd>At least 80% of participants are assigned to the same group when the clustering is repeated.</dd>
-          <dd class="criteria-result is-pending">Analysis in progress</dd>
+          <dd class="criteria-result is-met">Met: 96.9% across 30 repeated runs</dd>
         </div>
         <div class="card">
           <dt>Intelligibility</dt>
           <dd>At least 70% of participants answer at least 70% of the questions about the story correctly.</dd>
-          <dd class="criteria-result is-met">Met: 24 of 25 participants (96%)</dd>
+          <dd class="criteria-result is-met">Met: 25 of 25 participants (100%), significantly above 70% (p = 0.0001)</dd>
         </div>
         <div class="card">
           <dt>Closure</dt>
           <dd>At least 70% of participants agree or strongly agree that “It felt like a complete experience”.</dd>
-          <dd class="criteria-result is-met">Met: 21 of 25 participants (84%)</dd>
+          <dd class="criteria-result is-partial">Met: 21 of 25 participants (84%), but not significantly above 70% (p = 0.09)</dd>
         </div>
       </dl>
       <h3 class="results-title">Quiz results from the final test</h3>
-      <p>25 participants completed the story quiz. Because the story branches, participants were asked between four and six questions, depending on the route they took. Ten participants answered every question correctly, and only one answered fewer than 70% correctly.</p>
-      <p>The hardest question asked what visitors can do to help pandas and their habitat, and had two correct options: visiting zoos that support panda breeding, and looking for the FSC label on bamboo products. 13 of 25 participants chose both. This question was also the hardest in the earlier test. All other questions were answered correctly by at least two thirds of the participants who got them.</p>
-      <p>On the closure statement “It felt like a complete experience”, 7 participants strongly agreed, 14 agreed and 4 answered neutrally. Nobody disagreed.</p>
-      <p class="gantt-note">The clustering of gameplay behaviour is still being analysed, and its results will be added here.</p>
+      <p>25 participants completed the story quiz. Because the story branches, participants were only asked about the parts of the story they had seen, and their score is the share of those questions they answered correctly. All 25 answered at least 70% correctly, with an average of 92.2%. Ten participants answered every question correctly.</p>
+      <p>The question that most participants got wrong asked what visitors can do to help pandas and their habitat. It had two correct options: visiting zoos that support panda breeding, and looking for the FSC label on bamboo products. Each correct option gave half a point. 13 of 25 participants chose both, and most of the others chose only one, so the format of the question may have caused more errors than a lack of understanding. This question was also the hardest in the earlier test. Only one question was answered correctly by fewer than 70% of the participants who got it, and it was shown to just six of them.</p>
+      <p>On the closure statement “It felt like a complete experience”, rated on a five-point smiley scale, 7 participants strongly agreed, 14 agreed and 4 answered neutrally. Nobody disagreed. The average rating was 4.12 out of 5. Because the 90% confidence interval for closure (68.3–93.0%) includes values just below 70%, the closure criterion cannot be said to be met with certainty. A larger sample is needed.</p>
+      <h3 class="results-title">Behaviour profiles from the clustering</h3>
+      <p>Participants were grouped with k-means clustering, based on three gameplay variables from the telemetry: time to reach an ending, the panda’s lowest health and the average time taken to decide in a dilemma. Quiz scores and closure ratings were left out of the clustering and compared afterwards. Models with two, three and four groups were tested, and only the model with two groups met both model criteria. Its silhouette score of 0.377 shows that the groups were stable but not clearly separated.</p>
+      <div class="table-wrap" role="region" aria-labelledby="klynge-tabel" tabindex="0">
+        <table>
+          <caption id="klynge-tabel" class="visually-hidden">Comparison of the two behaviour profiles</caption>
+          <thead>
+            <tr>
+              <th scope="col">Average per group</th>
+              <th scope="col">Profile 1</th>
+              <th scope="col">Profile 2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Participants</td><td>8</td><td>17</td></tr>
+            <tr><td>Time to ending</td><td>316 s</td><td>216 s</td></tr>
+            <tr><td>Lowest panda health</td><td>65.6</td><td>84.1</td></tr>
+            <tr><td>Decision time</td><td>2.5 s</td><td>1.5 s</td></tr>
+            <tr><td>Quiz score</td><td>92.5%</td><td>85.2%</td></tr>
+            <tr><td>Closure rating (1–5)</td><td>4.25</td><td>4.06</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The players in profile 1 took longer, let the panda’s health drop further and spent more time on each decision, but scored higher on the quiz. The two profiles rated closure almost the same. With only 8 and 17 participants in the groups, and without a statistical test of the difference, the profiles are exploratory patterns, not proven player types.</p>
+      <h3 class="results-title">Observations at the zoo</h3>
+      <p>Visitors who played together often discussed the dilemmas before they chose, and many reacted to how cute the panda was. Several needed help at first, either to understand that they could pick up the iPad or to start the game. Some visitors asked how long the game took before they agreed to play, some declined because of time or young children, and one asked during the game when it would end.</p>
+    </section>
+
+    <section class="portfolio-section" id="diskussion" aria-labelledby="diskussion-overskrift">
+      <h2 id="diskussion-overskrift">Discussion</h2>
+      <h3 class="results-title">Slower players understood more</h3>
+      <p>The players in profile 1 were slower and kept the panda less healthy, but scored higher on the quiz. One explanation is that players who took longer over their decisions also thought more about the story. In the ICAP framework, learning deepens when people move from choosing towards explaining and reflecting. But longer decisions could also mean that the dilemmas were hard to understand, or the difference could come from prior knowledge or gaming experience. The data cannot tell these explanations apart. Efficient play kept the panda healthy, but it did not lead to a better understanding of the story.</p>
+      <h3 class="results-title">Closure depends on the endings, not the player</h3>
+      <p>The two profiles rated closure almost the same. This suggests that the sense of a finished story depends more on how the endings are written and presented than on how the player plays. Improving closure may therefore mean changing the endings rather than the game mechanics.</p>
+      <h3 class="results-title">Using the profiles in the game</h3>
+      <p>An adaptive game could use profiles like these during play, for example by giving faster players a short explanation after the most important dilemmas, so they get the story without slowing the game down. This would need more data and further testing.</p>
+      <h3 class="results-title">Time in the zoo</h3>
+      <p>Visitors who played together discussed the dilemmas, which is the interactive level of the ICAP framework, and many reacted warmly to the panda. But time was a recurring concern: some visitors asked how long it took or said no because of time. The game competes with the animals for visitors’ attention, and the visitors who took part may have been those with the most time and interest. A shorter version, or the option to play only part of the story, could make it easier to take part.</p>
+    </section>
+
+    <section class="portfolio-section" id="konklusion" aria-labelledby="konklusion-overskrift">
+      <h2 id="konklusion-overskrift">Conclusion</h2>
+      <p>Players understood the story regardless of the route they took: the intelligibility criterion was met for all 25 participants, and the result was significant. Closure was also rated highly, with 84% agreeing that the game felt like a complete experience, but more participants are needed before this result is significant. The two behaviour profiles differed slightly in quiz scores and hardly at all in closure, and with groups of 8 and 17, it cannot be concluded that they differ.</p>
+      <p>The test also showed a challenge for installations like this in a zoo. Several visitors were short on time or became impatient, and the deeper engagement the game aims for takes time away from the animals the visitors came to see. Future versions could be shorter, measure closure with several statements, and be tested with more visitors on several days and at different times.</p>
     </section>
 
     <div class="intro-grid">
@@ -682,7 +890,14 @@
 
       <section class="card" id="begraensninger" aria-labelledby="begraensninger-overskrift">
         <h2 id="begraensninger-overskrift">Limitations</h2>
-        <p>The player’s choices affect which dilemmas and endings are shown. Players may therefore have seen different content when they answer questions after the game.</p>
+        <ul>
+          <li><strong>Small sample.</strong> With 25 participants, the profiles may change with more data, and the difference between them could not be confirmed.</li>
+          <li><strong>One day, one place.</strong> The test ran on a single day by the panda enclosure, and visitors with more time and interest were more likely to take part. This may have raised the scores.</li>
+          <li><strong>Route, not only behaviour.</strong> Time to ending and the panda’s lowest health partly depend on which route and ending the player got, so the profiles may describe the story path as much as the player.</li>
+          <li><strong>Groups as one player.</strong> When visitors played together, the telemetry describes the group, not one person.</li>
+          <li><strong>Different content.</strong> Players were asked only about what they had seen, so not everyone answered the same questions. Some questions could also be answered from prior knowledge.</li>
+          <li><strong>One closure statement.</strong> Closure was measured with a single statement on a smiley scale that has not been validated.</li>
+        </ul>
       </section>
     </div>
   </main>

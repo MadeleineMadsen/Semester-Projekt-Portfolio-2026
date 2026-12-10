@@ -348,6 +348,61 @@ main {
 
 /* Table */
 
+.plan-table {
+  min-width: 46rem;
+}
+
+.plan-table tbody th {
+  white-space: nowrap;
+  font-weight: 650;
+}
+
+.plan-table tbody th small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.plan-table td:first-of-type {
+  white-space: normal;
+  font-weight: 400;
+}
+
+.plan-status {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.plan-status.is-ok { color: var(--accent-strong); }
+.plan-status.is-early { color: var(--accent); }
+.plan-status.is-late { color: var(--amber); }
+.plan-status.is-open { color: var(--muted); }
+
+.plan-summary-title {
+  margin: 1.75rem 0 0.4rem;
+  font-family: var(--display);
+  font-size: 1.1rem;
+}
+
+.plan-deviations {
+  max-width: var(--measure);
+  margin-block-start: 0.6rem;
+}
+
+.plan-deviations li + li {
+  margin-block-start: 0.45rem;
+}
+
+.table-wrap + p {
+  margin-block-start: 1rem;
+}
+
 .table-wrap {
   margin-block: 1.35rem 0;
   overflow-x: auto;
@@ -453,6 +508,15 @@ tbody tr:last-child > * {
 
 .criteria-result.is-met::before {
   background: var(--accent);
+}
+
+.criteria-result.is-partial {
+  color: var(--bark);
+}
+
+.criteria-result.is-partial::before {
+  border: 1.5px solid var(--bark);
+  background: linear-gradient(90deg, var(--bark) 50%, transparent 50%);
 }
 
 .criteria-result.is-pending {
@@ -664,16 +728,62 @@ main figure.story-figure {
   font-weight: 650;
 }
 
-.test-rounds p:last-child {
+.test-rounds .sus {
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.6rem;
+  border-block-start: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+.test-rounds .card > p:not(.test-meta):not(.sus) {
   font-size: 0.95rem;
 }
 
 /* Sub-sections of the process section */
 
 #arbejdsform,
+#kalender,
+#gruppe,
 #uger,
 .portfolio-section .iterations-title {
   margin-block-start: 2.75rem;
+}
+
+/* Group members */
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.9rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team li {
+  padding: 0.9rem 1.1rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.team h4 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+
+.team .team-role {
+  margin-block: 0.1rem 0.45rem;
+  color: var(--bark);
+  font-size: 0.875rem;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.team p {
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 /* Week-by-week log */
@@ -1345,6 +1455,8 @@ figcaption {
 
   #planlaegning,
   #arbejdsform,
+  #kalender,
+  #gruppe,
   #uger,
   .portfolio-section .iterations-title {
     margin-block-start: 6mm;
@@ -1409,6 +1521,33 @@ figcaption {
 
   thead {
     display: table-header-group;
+  }
+
+  .plan-table {
+    min-width: 0;
+  }
+
+  .plan-table th:nth-child(1) { width: 15%; }
+  .plan-table th:nth-child(2) { width: 30%; }
+  .plan-table th:nth-child(4) { width: 17%; }
+
+  .plan-status {
+    white-space: normal;
+    font-size: 8pt;
+  }
+
+  .team {
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+  }
+
+  .team li {
+    padding: 2mm 3mm;
+    break-inside: avoid;
+  }
+
+  .team p {
+    font-size: 8.5pt;
   }
 
   tr {

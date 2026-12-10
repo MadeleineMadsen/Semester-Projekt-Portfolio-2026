@@ -7,10 +7,13 @@ Portfolio for a 7th-semester Medialogy project at Aalborg University, developed 
 The portfolio documents the development process and can be printed or saved as PDF from the page. It includes:
 
 - the project plan as a Gantt chart, built from the group's Trello board
-- how the group planned each week, and a week-by-week log
+- the semester plan compared week by week with what actually happened, and where the group departed from it
+- how the group worked, who did what, and a week-by-week log from week 38 to week 50
 - the main decisions and feedback from meetings with the zoo and the supervisor
 - the story structure, the dilemmas and screenshots of the prototype
-- the three test rounds and the results of the final test
+- the three test rounds, the success criteria and the results of the final test
+- the two behaviour profiles found by clustering the gameplay data
+- a discussion of the results, the conclusion and the limitations of the study
 
 The Unity project itself is in a separate repository: https://github.com/kfa802/7th-Semeter-Project
 
