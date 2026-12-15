@@ -12,7 +12,7 @@ The portfolio documents the development process and can be printed or saved as P
 - the main decisions and feedback from meetings with the zoo and the supervisor
 - the story structure, the dilemmas and screenshots of the prototype
 - the three test rounds, the success criteria and the results of the final test
-- the two behaviour profiles found by clustering the gameplay data
+- the two behavior profiles found by clustering the gameplay data
 - a discussion of the results, the conclusion and the limitations of the study
 - the main references behind the concepts and methods on the page
 
