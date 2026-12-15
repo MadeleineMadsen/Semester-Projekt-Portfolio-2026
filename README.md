@@ -6,6 +6,7 @@ Portfolio for a 7th-semester Medialogy project at Aalborg University, developed 
 
 The portfolio documents the development process and can be printed or saved as PDF from the page. It includes:
 
+- the AV production (on YouTube) and the poster from Demo Day
 - the project plan as a Gantt chart, built from the group's Trello board
 - the semester plan compared week by week with what actually happened, and where the group departed from it
 - how the group worked, who did what, and a week-by-week log from week 38 to week 50
