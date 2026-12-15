@@ -519,14 +519,6 @@ tbody tr:last-child > * {
   background: linear-gradient(90deg, var(--bark) 50%, transparent 50%);
 }
 
-.criteria-result.is-pending {
-  color: var(--muted);
-}
-
-.criteria-result.is-pending::before {
-  border: 1.5px dashed var(--muted);
-}
-
 .portfolio-section .results-title {
   margin-block: 2rem 0.6rem;
 }
@@ -1026,24 +1018,6 @@ main figure.story-figure {
 .gantt-milestones .gantt-label {
   color: var(--muted);
   font-weight: 650;
-}
-
-.gantt-cutoff {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(var(--label) + (100% - var(--label) - 0.9rem) * var(--s) / var(--total));
-  border-inline-start: 2px dashed var(--bark);
-  pointer-events: none;
-}
-
-.gantt-cutoff span {
-  position: absolute;
-  inset-block-end: 0.3rem;
-  inset-inline-start: 0.35rem;
-  color: var(--bark);
-  font-size: 0.72rem;
-  font-weight: 650;
-  white-space: nowrap;
 }
 
 .gantt-legend-milestones {
