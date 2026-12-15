@@ -1400,6 +1400,12 @@ figcaption {
     overflow: visible;
   }
 
+  /* The short profile table must not be split from its header row. */
+  .table-wrap[aria-labelledby="klynge-tabel"],
+  tr {
+    break-inside: avoid-page;
+  }
+
   .gantt-wrap {
     overflow: visible;
     break-inside: avoid-page;
